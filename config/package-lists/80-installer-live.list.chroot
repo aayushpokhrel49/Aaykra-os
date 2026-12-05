@@ -1,0 +1,29 @@
+# Installer and live-session support. aaykra-postinstall removes this package
+# set from the installed target after Calamares copies the squashfs.
+#
+# Do not list the grub-efi-amd64 or grub-pc meta packages: they conflict with
+# each other. The two -bin packages provide the UEFI and BIOS modules that
+# Calamares' grub-install needs; grub-efi-amd64-signed and shim-signed provide
+# the signed UEFI chain and pull the required meta package themselves.
+
+calamares
+cryptsetup
+cryptsetup-initramfs
+dosfstools
+efibootmgr
+gdisk
+grub-efi-amd64-bin
+grub-efi-amd64-signed
+grub-pc-bin
+live-boot
+live-config
+live-config-systemd
+live-tools
+mtools
+ntfs-3g
+os-prober
+parted
+plymouth
+rsync
+shim-signed
+squashfs-tools

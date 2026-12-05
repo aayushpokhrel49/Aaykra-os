@@ -1,0 +1,36 @@
+# Build and release outputs. Nothing here is source.
+/build/
+/out/
+/cache/
+/.cache/
+
+# Local ISO, VM, and split-release files.
+*.iso
+*.img
+*.qcow2
+*.raw
+*.part.*
+*.zsync
+*.torrent
+*.log
+
+# Python and test caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editor and OS noise.
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# QEMU work trees.
+/tests/qemu/work/

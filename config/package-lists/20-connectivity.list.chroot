@@ -1,0 +1,15 @@
+# NetworkManager supplies both Ethernet and Wi-Fi through its GTK applet.
+# Blueman is the graphical Bluetooth manager; Avahi resolves .local names.
+
+avahi-daemon
+blueman
+bluez
+bluez-obexd
+iw
+libnss-mdns
+modemmanager
+network-manager
+network-manager-gnome
+rfkill
+wireless-regdb
+wpasupplicant

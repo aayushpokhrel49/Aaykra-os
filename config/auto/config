@@ -1,0 +1,153 @@
+#!/bin/bash
+# Aaykra live-build configuration.
+#
+# This is the only file in the repository allowed to contain lb config flags.
+# build.sh copies config/ to build/live/, renders branding tokens, and invokes
+# `lb config` there. live-build executes this script, which must call
+# `lb config noauto` to avoid recursing into itself.
+#
+# The target tool is Debian trixie's live-build 1:20250505+deb13u1. A few
+# options are probed before use so an older local tool fails clearly instead
+# of silently producing a BIOS-only or wrong-suite image.
+
+set -Eeuo pipefail
+
+CONFIG_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=../branding.conf
+. "${CONFIG_DIR}/branding.conf"
+
+umask 022
+export LC_ALL=C.UTF-8
+export TZ=UTC
+export DEBIAN_FRONTEND=noninteractive
+
+SNAPSHOT_DATE="${SNAPSHOT_DATE:-${AAYKRA_SNAPSHOT_DATE:-}}"
+BOOTSTRAP_MIRROR="${AAYKRA_DEBIAN_MIRROR}"
+CHROOT_MIRROR="${AAYKRA_DEBIAN_MIRROR}"
+BINARY_MIRROR="${AAYKRA_DEBIAN_MIRROR}"
+SECURITY_MIRROR="${AAYKRA_DEBIAN_SECURITY_MIRROR}"
+BINARY_SECURITY_MIRROR="${AAYKRA_DEBIAN_SECURITY_MIRROR}"
+
+if [[ -n "${SNAPSHOT_DATE}" ]]; then
+    if [[ ! "${SNAPSHOT_DATE}" =~ ^[0-9]{8}T[0-9]{6}Z$ ]]; then
+        echo "E: SNAPSHOT_DATE must look like 20261201T000000Z" >&2
+        exit 1
+    fi
+    BOOTSTRAP_MIRROR="https://snapshot.debian.org/archive/debian/${SNAPSHOT_DATE}"
+    CHROOT_MIRROR="${BOOTSTRAP_MIRROR}"
+    BINARY_MIRROR="${BOOTSTRAP_MIRROR}"
+    SECURITY_MIRROR="https://snapshot.debian.org/archive/debian-security/${SNAPSHOT_DATE}"
+    BINARY_SECURITY_MIRROR="${SECURITY_MIRROR}"
+fi
+
+# `noauto` prevents lb_config from executing this file again while it asks for
+# its own option list.
+LB_HELP="$(lb config noauto --help 2>&1 || true)"
+supports() {
+    if [[ "${1:-}" == "--" ]]; then
+        shift
+    fi
+    grep -Fq -- "${1:-}" <<< "${LB_HELP}"
+}
+
+LB_ARGS=(
+    noauto
+    --mode debian
+    --ignore-system-defaults
+    --distribution "${AAYKRA_DEBIAN_SUITE}"
+    --binary-images iso-hybrid
+    --bootstrap debootstrap
+    --initsystem systemd
+    --archive-areas "main contrib non-free non-free-firmware"
+    --apt-recommends false
+    --apt-indices false
+    --apt-secure true
+    --security true
+    --debian-installer false
+    --checksums sha256
+    --iso-application "${AAYKRA_ISO_APPLICATION}"
+    --iso-preparer "${AAYKRA_ISO_PREPARER}"
+    --iso-publisher "${AAYKRA_ISO_PUBLISHER}"
+    --iso-volume "${AAYKRA_ISO_VOLUME}"
+    --mirror-bootstrap "${BOOTSTRAP_MIRROR}"
+    --mirror-chroot "${CHROOT_MIRROR}"
+    --mirror-chroot-security "${SECURITY_MIRROR}"
+    --mirror-binary "${BINARY_MIRROR}"
+    --mirror-binary-security "${BINARY_SECURITY_MIRROR}"
+)
+
+if supports -- "--architectures"; then
+    LB_ARGS+=(--architectures "${AAYKRA_ARCHITECTURE}")
+elif supports -- "--architecture"; then
+    LB_ARGS+=(--architecture "${AAYKRA_ARCHITECTURE}")
+else
+    echo "E: live-build exposes no architecture option" >&2
+    exit 1
+fi
+
+if supports -- "--updates"; then
+    LB_ARGS+=(--updates true)
+elif supports -- "--volatile"; then
+    LB_ARGS+=(--volatile true)
+else
+    echo "E: live-build exposes neither --updates nor --volatile" >&2
+    exit 1
+fi
+
+# UEFI is part of the product, not an optional extra. Fail early rather than
+# producing a BIOS-only ISO if the build tool is too old.
+if supports -- "--bootloaders"; then
+    LB_ARGS+=(--bootloaders "syslinux,grub-efi")
+else
+    echo "E: live-build has no --bootloaders option; Debian trixie live-build is required" >&2
+    exit 1
+fi
+
+if supports -- "--uefi-secure-boot"; then
+    LB_ARGS+=(--uefi-secure-boot auto)
+fi
+
+if supports -- "--image-name"; then
+    LB_ARGS+=(--image-name "${AAYKRA_IMAGE_NAME}")
+fi
+
+if supports -- "--compression" && supports -- "zstd"; then
+    LB_ARGS+=(--compression zstd)
+    if supports -- "--compression-level"; then
+        LB_ARGS+=(--compression-level 19)
+    fi
+else
+    LB_ARGS+=(--compression xz)
+fi
+
+if supports -- "--firmware-chroot"; then
+    LB_ARGS+=(--firmware-chroot false)
+fi
+if supports -- "--firmware-binary"; then
+    LB_ARGS+=(--firmware-binary false)
+fi
+if supports -- "--memtest"; then
+    LB_ARGS+=(--memtest none)
+fi
+if supports -- "--win32-loader"; then
+    LB_ARGS+=(--win32-loader false)
+fi
+if supports -- "--zsync"; then
+    LB_ARGS+=(--zsync false)
+fi
+
+LIVE_APPEND="boot=live components quiet splash"
+LIVE_APPEND+=" username=${AAYKRA_LIVE_USER}"
+LIVE_APPEND+=" user-fullname=${AAYKRA_LIVE_USER_FULLNAME}"
+LIVE_APPEND+=" hostname=${AAYKRA_LIVE_HOSTNAME}"
+LIVE_APPEND+=" locales=${AAYKRA_DEFAULT_LOCALE}"
+LIVE_APPEND+=" keyboard-model=${AAYKRA_DEFAULT_KEYBOARD_MODEL}"
+LIVE_APPEND+=" keyboard-layouts=${AAYKRA_DEFAULT_KEYBOARD_LAYOUT}"
+LIVE_APPEND+=" timezone=${AAYKRA_DEFAULT_TIMEZONE}"
+LB_ARGS+=(--bootappend-live "${LIVE_APPEND}")
+
+if supports -- "--bootappend-failsafe"; then
+    LB_ARGS+=(--bootappend-failsafe "${LIVE_APPEND} nomodeset xforcevesa")
+fi
+
+exec lb config "${LB_ARGS[@]}" "$@"

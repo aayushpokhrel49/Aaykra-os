@@ -1,0 +1,11 @@
+#!/bin/bash
+# Disposable-build cleaner.
+#
+# live-build executes auto/clean whenever `lb clean` runs without `noauto`.
+# The `noauto` below is required to stop that recursion. The script only
+# removes live-build products below the disposable build directory; it never
+# touches tracked config/, assets/, docs/, or scripts/ files.
+
+set -Eeuo pipefail
+
+exec lb clean noauto "$@"

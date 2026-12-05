@@ -1,0 +1,32 @@
+# One application per job: Firefox ESR, Thunar, xfce4-terminal, Mousepad,
+# Celluloid/mpv, Atril, Ristretto, File Roller, Screenshooter, Task Manager,
+# and GNOME Software backed by Flatpak. No office suite or second browser.
+
+appstream
+atril
+celluloid
+file-roller
+firefox-esr
+flatpak
+gnome-software
+gnome-software-plugin-flatpak
+gvfs
+gvfs-backends
+gvfs-fuse
+mpv
+mousepad
+packagekit
+ristretto
+thunar
+thunar-archive-plugin
+thunar-volman
+tumbler
+tumbler-plugins-extra
+unzip
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-user-dirs-gtk
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-terminal
+zip

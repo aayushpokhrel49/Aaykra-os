@@ -1,0 +1,14 @@
+# Hardware power, night light, printing, zram, and security updates.
+# power-profiles-daemon is the only power policy owner; TLP is not installed.
+# cups-browsed is masked by a later hook even though it is not installed here.
+
+brightnessctl
+cups
+cups-filters
+cups-pk-helper
+gammastep
+power-profiles-daemon
+system-config-printer
+unattended-upgrades
+upower
+zram-tools

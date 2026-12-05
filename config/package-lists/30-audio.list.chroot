@@ -1,0 +1,10 @@
+# PipeWire replaces the PulseAudio daemon. pipewire-audio pulls the Pulse,
+# ALSA, Wireless, and Bluetooth pieces; WirePlumber owns session policy.
+
+alsa-ucm-conf
+alsa-utils
+pavucontrol
+pipewire-audio
+pulseaudio-utils
+rtkit
+xfce4-pulseaudio-plugin

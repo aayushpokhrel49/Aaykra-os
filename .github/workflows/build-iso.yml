@@ -1,0 +1,173 @@
+name: Build Aaykra ISO
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      snapshot_date:
+        description: "Debian snapshot timestamp (YYYYMMDDTHHMMSSZ); empty uses current trixie"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-iso-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  LC_ALL: C.UTF-8
+  AAYKRA_BUILD_IMAGE: debian:trixie
+
+jobs:
+  static:
+    name: Static validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            desktop-file-utils libxml2-utils python3-yaml shellcheck
+
+      - name: Validate repository
+        run: ./test.sh --static
+
+  build:
+    name: Privileged trixie ISO build
+    needs: static
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve build metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          epoch="$(git log -1 --format=%ct)"
+          snapshot="${{ github.event.inputs.snapshot_date }}"
+          if [ -z "${snapshot}" ]; then
+            snapshot="${{ vars.AAYKRA_SNAPSHOT_DATE }}"
+          fi
+          if [ -n "${snapshot}" ] && ! printf '%s' "${snapshot}" | grep -Eq '^[0-9]{8}T[0-9]{6}Z$'; then
+            echo "Invalid snapshot date: ${snapshot}" >&2
+            exit 1
+          fi
+          {
+            echo "source_date_epoch=${epoch}"
+            echo "snapshot_date=${snapshot}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Pull pinned build image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull "${AAYKRA_BUILD_IMAGE}"
+          digest="$(docker image inspect --format '{{index .RepoDigests 0}}' "${AAYKRA_BUILD_IMAGE}")"
+          if [ -z "${digest}" ]; then
+            echo "Could not resolve Debian image digest" >&2
+            exit 1
+          fi
+          echo "AAYKRA_BUILD_IMAGE_DIGEST=${digest}" >> "${GITHUB_ENV}"
+
+      - name: Build inside privileged Debian trixie container
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --privileged --rm \
+            --volume "${GITHUB_WORKSPACE}:/work" \
+            --workdir /work \
+            --env CI=true \
+            --env GITHUB_ACTIONS=true \
+            --env GITHUB_SHA="${GITHUB_SHA}" \
+            --env GITHUB_REF_NAME="${GITHUB_REF_NAME}" \
+            --env GITHUB_REF_TYPE="${GITHUB_REF_TYPE}" \
+            --env GITHUB_REPOSITORY="${GITHUB_REPOSITORY}" \
+            --env SOURCE_DATE_EPOCH="${{ steps.meta.outputs.source_date_epoch }}" \
+            --env SNAPSHOT_DATE="${{ steps.meta.outputs.snapshot_date }}" \
+            --env AAYKRA_BUILD_IMAGE="${AAYKRA_BUILD_IMAGE}" \
+            --env AAYKRA_BUILD_IMAGE_DIGEST="${AAYKRA_BUILD_IMAGE_DIGEST}" \
+            "${AAYKRA_BUILD_IMAGE}" \
+            /work/scripts/ci-build.sh
+
+      - name: Show build output
+        run: ls -lh out
+
+      - name: Upload single-ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aaykra-iso-${{ github.sha }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish split release assets
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Check out release helper
+        uses: actions/checkout@v4
+
+      - name: Download single-ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: aaykra-iso-${{ github.sha }}
+          path: out
+
+      - name: Prepare release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          iso="$(find out -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          if [ -z "${iso}" ]; then
+            echo "No ISO in downloaded artifact" >&2
+            exit 1
+          fi
+          mkdir -p out/release
+          ./scripts/make-release-parts.sh --iso "${iso}" --out out/release
+
+      - name: Create or update GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(out/release/*)
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "No release assets prepared" >&2
+            exit 1
+          fi
+          tag="${GITHUB_REF_NAME}"
+          if gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${tag}" "${assets[@]}" \
+              --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${tag}" "${assets[@]}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "Aaykra ${tag}" \
+              --generate-notes
+          fi
