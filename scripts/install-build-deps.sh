@@ -37,6 +37,10 @@ find /etc/apt/sources.list.d -name '*.sources' -o -name '*.list' | while read -r
     fi
 done
 
+# Check which keyring files exist
+echo "Checking keyring files:" >&2
+ls -la /usr/share/keyrings/debian-archive-keyring* 2>&1 | head -20 >&2
+
 # Detect which keyring file exists
 if [[ -f /usr/share/keyrings/debian-archive-keyring.pgp ]]; then
     KEYRING="/usr/share/keyrings/debian-archive-keyring.pgp"
@@ -45,6 +49,8 @@ elif [[ -f /usr/share/keyrings/debian-archive-keyring.gpg ]]; then
 else
     KEYRING="/usr/share/keyrings/debian-archive-keyring.gpg"
 fi
+
+echo "Selected KEYRING: ${KEYRING}" >&2
 
 cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes with all components.
@@ -55,8 +61,13 @@ Components: main contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
 
-echo "Using KEYRING: ${KEYRING}" >&2
+echo "Created ${VERIFY_SOURCES} with KEYRING=${KEYRING}" >&2
 cat "${VERIFY_SOURCES}" >&2
+
+# Show all sources
+echo "All sources after creation:" >&2
+cat /etc/apt/sources.list.d/*.sources 2>/dev/null >&2
+cat /etc/apt/sources.list.d/*.list 2>/dev/null >&2
 
 apt-get update \
     -o Acquire::Retries=3 \
