@@ -28,6 +28,21 @@ export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C.UTF-8
 
 VERIFY_SOURCES="/etc/apt/sources.list.d/aaykra-verify.sources"
+
+# Remove any existing sources for the same URI to avoid conflicts
+find /etc/apt/sources.list.d -name '*.sources' -o -name '*.list' | while read -r f; do
+    if grep -q 'URIs: http://deb.debian.org/debian' "$f" 2>/dev/null || \
+       grep -q 'deb http://deb.debian.org/debian' "$f" 2>/dev/null; then
+        # Check if it has different Signed-By or components
+        if grep -q 'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' "$f" 2>/dev/null; then
+            # Already has the correct keyring, skip
+            continue
+        fi
+        echo "Removing conflicting source: $f"
+        rm -f "$f"
+    fi
+done
+
 cat >"${VERIFY_SOURCES}" <<'EOF'
 # Build-host only. Official Debian trixie indexes used to verify package names.
 # Main is already configured by the Debian container image.
