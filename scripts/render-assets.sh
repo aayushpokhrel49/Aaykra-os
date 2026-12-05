@@ -67,13 +67,13 @@ fail() {
 }
 
 require_source() {
-    [[ -s "$1" ]] || fail "missing or empty source asset: ${1#${REPO_ROOT}/}"
+    [[ -s "$1" ]] || fail "missing or empty source asset: ${1#"${REPO_ROOT}"/}"
 }
 
 check_file() {
     local path="$1"
     if [[ ! -s "${path}" ]]; then
-        printf 'E: missing or empty generated file: %s\n' "${path#${REPO_ROOT}/}" >&2
+        printf 'E: missing or empty generated file: %s\n' "${path#"${REPO_ROOT}"/}" >&2
         CHECK_FAILED=1
     fi
 }
