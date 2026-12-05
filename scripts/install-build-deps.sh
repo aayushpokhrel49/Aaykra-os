@@ -29,17 +29,22 @@ export LC_ALL=C.UTF-8
 
 VERIFY_SOURCES="/etc/apt/sources.list.d/aaykra-verify.sources"
 
-# Remove any existing aaykra-verify.sources to avoid duplicates
-rm -f "${VERIFY_SOURCES}"
+# Detect the keyring format used by the existing Debian source
+EXISTING_SOURCE=$(find /etc/apt/sources.list.d -name '*.sources' -exec grep -l 'URIs: http://deb.debian.org/debian' {} \; 2>/dev/null | head -1)
+if [[ -n "${EXISTING_SOURCE}" ]]; then
+    KEYRING=$(grep 'Signed-By:' "${EXISTING_SOURCE}" | head -1 | sed 's/.*Signed-By: *//')
+else
+    KEYRING="/usr/share/keyrings/debian-archive-keyring.gpg"
+fi
 
-cat >"${VERIFY_SOURCES}" <<'EOF'
+cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes used to verify package names.
 # Main is already configured by the Debian container image.
 Types: deb
 URIs: http://deb.debian.org/debian
 Suites: trixie trixie-updates
 Components: contrib non-free non-free-firmware
-Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+Signed-By: ${KEYRING}
 EOF
 
 apt-get update \
