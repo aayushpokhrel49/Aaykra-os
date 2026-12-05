@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "wallpapers": [
+    {
+      "id": "morning-current",
+      "name": "Morning Current",
+      "mode": "light",
+      "pair": "night-current",
+      "path": "/usr/share/backgrounds/aaykra/morning-current.jpg",
+      "thumbnail": "/usr/share/backgrounds/aaykra/thumbnails/morning-current.jpg"
+    },
+    {
+      "id": "paper-sky",
+      "name": "Paper Sky",
+      "mode": "light",
+      "pair": "graphite-bloom",
+      "path": "/usr/share/backgrounds/aaykra/paper-sky.jpg",
+      "thumbnail": "/usr/share/backgrounds/aaykra/thumbnails/paper-sky.jpg"
+    },
+    {
+      "id": "dawn-grid",
+      "name": "Dawn Grid",
+      "mode": "light",
+      "pair": "deep-orbit",
+      "path": "/usr/share/backgrounds/aaykra/dawn-grid.jpg",
+      "thumbnail": "/usr/share/backgrounds/aaykra/thumbnails/dawn-grid.jpg"
+    },
+    {
+      "id": "night-current",
+      "name": "Night Current",
+      "mode": "dark",
+      "pair": "morning-current",
+      "path": "/usr/share/backgrounds/aaykra/night-current.jpg",
+      "thumbnail": "/usr/share/backgrounds/aaykra/thumbnails/night-current.jpg"
+    },
+    {
+      "id": "graphite-bloom",
+      "name": "Graphite Bloom",
+      "mode": "dark",
+      "pair": "paper-sky",
+      "path": "/usr/share/backgrounds/aaykra/graphite-bloom.jpg",
+      "thumbnail": "/usr/share/backgrounds/aaykra/thumbnails/graphite-bloom.jpg"
+    },
+    {
+      "id": "deep-orbit",
+      "name": "Deep Orbit",
+      "mode": "dark",
+      "pair": "dawn-grid",
+      "path": "/usr/share/backgrounds/aaykra/deep-orbit.jpg",
+      "thumbnail": "/usr/share/backgrounds/aaykra/thumbnails/deep-orbit.jpg"
+    }
+  ]
+}

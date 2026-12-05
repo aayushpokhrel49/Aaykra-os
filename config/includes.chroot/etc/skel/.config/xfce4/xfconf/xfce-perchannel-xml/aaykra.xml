@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="aaykra" version="1.0">
+  <property name="aaykra/mode" type="string" value="light"/>
+  <property name="aaykra/accent" type="string" value="blue"/>
+  <property name="aaykra/panel" type="string" value="bottom-center"/>
+  <property name="aaykra/compositor" type="string" value="picom"/>
+  <property name="aaykra/wallpaper-light" type="string" value="morning-current"/>
+  <property name="aaykra/wallpaper-dark" type="string" value="night-current"/>
+  <property name="aaykra/first-run-done" type="bool" value="false"/>
+</channel>

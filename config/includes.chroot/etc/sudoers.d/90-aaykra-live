@@ -1,0 +1,2 @@
+# Live session: allow only Calamares to run without password
+aaykra ALL=(ALL) NOPASSWD: /usr/bin/calamares

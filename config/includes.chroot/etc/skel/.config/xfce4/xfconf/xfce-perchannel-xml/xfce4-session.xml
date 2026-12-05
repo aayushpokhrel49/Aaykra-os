@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-session" version="1.0">
+  <property name="general" type="empty">
+    <property name="SessionName" type="string" value="Aaykra"/>
+    <property name="SaveOnExit" type="bool" value="false"/>
+    <property name="AutoSave" type="bool" value="false"/>
+    <property name="PromptOnLogout" type="bool" value="true"/>
+    <property name="Compatibility" type="string" value=""/>
+    <property name="FailsafeSessionName" type="string" value="Aaykra-failsafe"/>
+  </property>
+  <property name="shutdown" type="empty">
+    <property name="ShowHibernate" type="bool" value="false"/>
+    <property name="ShowSuspend" type="bool" value="true"/>
+    <property name="ShowRestart" type="bool" value="true"/>
+    <property name="ShowLogout" type="bool" value="true"/>
+    <property name="ShowSwitchUser" type="bool" value="false"/>
+    <property name="ShowShutdown" type="bool" value="true"/>
+  </property>
+  <property name="splash" type="empty">
+    <property name="Engine" type="string" value=""/>
+  </property>
+  <property name="startup" type="empty">
+    <property name="ssh-agent" type="bool" value="false"/>
+    <property name="gpg-agent" type="bool" value="false"/>
+  </property>
+</channel>

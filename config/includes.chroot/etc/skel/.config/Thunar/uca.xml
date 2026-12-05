@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+  <action>
+    <icon>terminal</icon>
+    <name>Open Terminal Here</name>
+    <unique-id>1700000000000000-1</unique-id>
+    <command>xfce4-terminal --working-directory=%f</command>
+    <description>Open a terminal in the current folder</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>edit-rename</icon>
+    <name>Bulk Rename</name>
+    <unique-id>1700000000000000-2</unique-id>
+    <command>thunar --bulk-rename %F</command>
+    <description>Rename multiple files at once</description>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+</actions>

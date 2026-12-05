@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aaykra Session Initialization
+Comment=Start compositor, Alt-Tab, apply wallpaper, seed pointers
+Exec=aaykra-session-init
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+X-KDE-autostart-after=panel
+StartupNotify=false

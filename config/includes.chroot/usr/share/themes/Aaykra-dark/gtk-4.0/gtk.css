@@ -1,0 +1,3 @@
+/* Aaykra-dark GTK4 theme - libadwaita dark + Aaykra accent overlay */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-dark.css");
+@import url("/usr/share/aaykra/theme/gtk-4.0/aaykra.css");

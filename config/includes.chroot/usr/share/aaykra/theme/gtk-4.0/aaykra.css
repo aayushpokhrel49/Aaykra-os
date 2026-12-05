@@ -1,0 +1,106 @@
+/* Aaykra GTK4 / libadwaita accent overlay */
+@define-color aaykra_accent @accent_color;
+@define-color aaykra_accent_hover shade(@accent_color, 1.15);
+@define-color aaykra_accent_active shade(@accent_color, 1.3);
+@define-color aaykra_accent_bg @accent_bg_color;
+
+/* Accent color propagation for libadwaita */
+:root {
+  --accent-color: @aaykra_accent;
+  --accent-color-hover: @aaykra_accent_hover;
+  --accent-color-active: @aaykra_accent_active;
+  --accent-bg-color: @aaykra_accent_bg;
+}
+
+/* Rounded controls */
+button,
+.entry,
+.textview,
+.spinbutton,
+.combobox,
+.scale,
+.progressbar,
+.switch,
+.check,
+.radio,
+.menu,
+.popover,
+.tooltip,
+.notebook tab,
+.frame {
+  border-radius: 12px;
+}
+
+/* Button accent */
+button.suggested-action,
+button.suggested-action:focus {
+  background-color: @aaykra_accent;
+  color: @aaykra_accent_bg;
+  border: none;
+}
+
+button.suggested-action:hover {
+  background-color: @aaykra_accent_hover;
+}
+
+button.suggested-action:active {
+  background-color: @aaykra_accent_active;
+}
+
+/* Focus rings */
+*:focus,
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px alpha(@aaykra_accent, 0.3);
+  border-color: @aaykra_accent;
+}
+
+/* Switch */
+.switch {
+  border-radius: 16px;
+}
+
+.switch:checked {
+  background-color: @aaykra_accent;
+}
+
+.switch slider {
+  border-radius: 14px;
+}
+
+/* Scale / Progressbar */
+.scale trough,
+.progressbar trough {
+  border-radius: 8px;
+}
+
+.scale slider,
+.progressbar progress {
+  background-color: @aaykra_accent;
+  border-radius: 8px;
+}
+
+/* Selection */
+listbox row:selected,
+flowbox child:selected,
+treeview row:selected,
+iconview cell:selected {
+  background-color: @aaykra_accent;
+  color: @aaykra_accent_bg;
+}
+
+/* Headerbar */
+headerbar,
+headerbar.default-decoration {
+  border-radius: 12px 12px 0 0;
+}
+
+/* Dark mode - libadwaita handles most */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-color: @aaykra_accent;
+    --accent-color-hover: @aaykra_accent_hover;
+    --accent-color-active: @aaykra_accent_active;
+    --accent-bg-color: @aaykra_accent_bg;
+  }
+}

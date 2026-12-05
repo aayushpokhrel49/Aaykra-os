@@ -1,0 +1,55 @@
+# Aaykra Plymouth theme script
+# Logo fade and rotating accent arc
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 60);
+logo.sprite.SetOpacity(0);
+
+# Rotating accent arc
+arc.image = Image("spinner-00.png");
+arc.sprite = Sprite(arc.image);
+arc.sprite.SetX(Window.GetWidth() / 2 - arc.image.GetWidth() / 2);
+arc.sprite.SetY(Window.GetHeight() / 2 - arc.image.GetHeight() / 2 + 60);
+arc.angle = 0;
+arc.frames = 24;
+
+# Load spinner frames
+spinner.images = [];
+for (i = 0; i < arc.frames; i++) {
+    num = (i < 10) ? "0" + i : i;
+    spinner.images[i] = Image("spinner-" + num + ".png");
+}
+
+spinner.sprite = Sprite(spinner.images[0]);
+spinner.sprite.SetX(Window.GetWidth() / 2 - spinner.images[0].GetWidth() / 2);
+spinner.sprite.SetY(Window.GetHeight() / 2 - spinner.images[0].GetHeight() / 2 + 60);
+spinner.index = 0;
+
+# Animation state
+state = "fade_in";
+fade_progress = 0;
+fade_duration = 1.5;
+spinner_progress = 0;
+spinner_duration = 1/24;
+
+fun refresh_callback() {
+    if (state == "fade_in") {
+        fade_progress += 1 / (fade_duration * 60);
+        if (fade_progress >= 1) {
+            fade_progress = 1;
+            state = "spinner";
+        }
+        logo.sprite.SetOpacity(fade_progress);
+    } else if (state == "spinner") {
+        spinner_progress += 1 / 60;
+        if (spinner_progress >= spinner_duration) {
+            spinner_progress = 0;
+            spinner.index = (spinner.index + 1) % arc.frames;
+            spinner.sprite.SetImage(spinner.images[spinner.index]);
+        }
+    }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);

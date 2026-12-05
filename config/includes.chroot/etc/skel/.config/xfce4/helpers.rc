@@ -1,0 +1,13 @@
+[Applications]
+WebBrowser=firefox-esr
+TerminalEmulator=xfce4-terminal
+FileManager=thunar
+MailReader=
+ImageViewer=ristretto
+VideoPlayer=celluloid
+AudioPlayer=celluloid
+TextEditor=mousepad
+OfficeWord=
+OfficeSpreadsheet=
+OfficePresentation=
+PDFReader=atril

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="empty">
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=960;y=1056"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="length-adjust" type="bool" value="true"/>
+      <property name="size" type="uint" value="42"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="9"/>
+        <value type="int" value="10"/>
+      </property>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.02"/>
+        <value type="double" value="0.02"/>
+        <value type="double" value="0.02"/>
+        <value type="double" value="0.9"/>
+      </property>
+      <property name="border-radius" type="int" value="12"/>
+      <property name="enter-opacity" type="uint" value="100"/>
+      <property name="leave-opacity" type="uint" value="90"/>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="empty">
+      <property name="name" type="string" value="whiskermenu"/>
+      <property name="label" type="string" value="Start"/>
+      <property name="menu-label" type="string" value="Start"/>
+      <property name="icon" type="string" value="aaykra-start"/>
+      <property name="search-command" type="string" value=""/>
+    </property>
+    <property name="plugin-2" type="empty">
+      <property name="name" type="string" value="separator"/>
+      <property name="expand" type="bool" value="false"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-3" type="empty">
+      <property name="name" type="string" value="docklike-plugin"/>
+      <property name="icon-size" type="int" value="24"/>
+      <property name="show-tooltips" type="bool" value="true"/>
+      <property name="show-labels" type="bool" value="false"/>
+      <property name="center-icons" type="bool" value="true"/>
+      <property name="pinned-apps" type="array">
+        <value type="string" value="firefox-esr.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+        <value type="string" value="org.gnome.Software.desktop"/>
+        <value type="string" value="aaykra-control-panel.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-4" type="empty">
+      <property name="name" type="string" value="separator"/>
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="1"/>
+    </property>
+    <property name="plugin-5" type="empty">
+      <property name="name" type="string" value="systray"/>
+      <property name="names-visible" type="array">
+        <value type="string" value="blueman"/>
+        <value type="string" value="nm-applet"/>
+        <value type="string" value="aaykra-quick-settings"/>
+      </property>
+      <property name="hidden-items" type="array"/>
+      <property name="square-icons" type="bool" value="true"/>
+      <property name="single-row" type="bool" value="true"/>
+    </property>
+    <property name="plugin-6" type="empty">
+      <property name="name" type="string" value="pulseaudio"/>
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+    </property>
+    <property name="plugin-7" type="empty">
+      <property name="name" type="string" value="power-manager-plugin"/>
+      <property name="show-label" type="bool" value="false"/>
+      <property name="show-percentage" type="bool" value="true"/>
+      <property name="show-time" type="bool" value="false"/>
+      <property name="show-icon" type="bool" value="true"/>
+    </property>
+    <property name="plugin-8" type="empty">
+      <property name="name" type="string" value="clock"/>
+      <property name="format" type="string" value="%a %b %d, %H:%M"/>
+      <property name="tooltip-format" type="string" value="%A, %B %d, %Y%n%H:%M:%S"/>
+    </property>
+    <property name="plugin-9" type="empty">
+      <property name="name" type="string" value="separator"/>
+      <property name="expand" type="bool" value="false"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-10" type="empty">
+      <property name="name" type="string" value="action-buttons"/>
+      <property name="appearance" type="uint" value="1"/>
+      <property name="button-lock" type="bool" value="true"/>
+      <property name="button-logout" type="bool" value="true"/>
+      <property name="button-switch-user" type="bool" value="false"/>
+      <property name="button-suspend" type="bool" value="true"/>
+      <property name="button-hibernate" type="bool" value="false"/>
+      <property name="button-shutdown" type="bool" value="true"/>
+      <property name="button-restart" type="bool" value="true"/>
+    </property>
+  </property>
+</channel>

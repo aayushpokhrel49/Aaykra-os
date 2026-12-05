@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="slide-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#slide-bg)"/>
+  <text x="960" y="300" font-family="Inter, sans-serif" font-size="48" font-weight="600" fill="#FFFFFF" text-anchor="middle">Welcome to Aaykra</text>
+  <text x="960" y="380" font-family="Inter, sans-serif" font-size="24" fill="#9CA3AF" text-anchor="middle">A familiar, polished Debian experience</text>
+  <g transform="translate(960, 540)">
+    <path fill="url(#aaykra-gradient)" d="M0 -48 L92 -24 V24 L0 48 L-92 24 V-24 Z"/>
+    <path fill="none" stroke="white" stroke-width="3" stroke-linejoin="round" d="M0 -36 L48 -12 M0 -36 L-48 -12 M-48 12 L0 32 L48 12"/>
+    <circle cx="0" cy="0" r="12" fill="white" opacity="0.9"/>
+  </g>
+  <defs>
+    <linearGradient id="aaykra-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+</svg>

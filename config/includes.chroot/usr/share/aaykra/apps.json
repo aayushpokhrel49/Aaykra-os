@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "id": "featured",
+      "name": "Featured",
+      "apps": [
+        "com.valvesoftware.Steam",
+        "com.discordapp.Discord",
+        "org.telegram.desktop",
+        "com.spotify.Client",
+        "org.libreoffice.LibreOffice",
+        "org.gimp.GIMP",
+        "org.inkscape.Inkscape",
+        "com.obsproject.Studio",
+        "io.github.ungoogled_software.ungoogled_chromium"
+      ]
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "apps": [
+        "com.visualstudio.code",
+        "com.jetbrains.IntelliJ-IDEA-Community",
+        "org.eclipse.JavaIDE",
+        "com.github.tchx84.Flatseal",
+        "org.gnome.Builder",
+        "com.getpostman.Postman",
+        "io.dbeaver.DBeaverCommunity"
+      ]
+    },
+    {
+      "id": "multimedia",
+      "name": "Multimedia",
+      "apps": [
+        "org.videolan.VLC",
+        "com.obsproject.Studio",
+        "org.audacityteam.Audacity",
+        "org.kde.kdenlive",
+        "org.blender.Blender",
+        "org.freecadweb.FreeCAD"
+      ]
+    },
+    {
+      "id": "office",
+      "name": "Office & Productivity",
+      "apps": [
+        "org.libreoffice.LibreOffice",
+        "org.onlyoffice.desktopeditors",
+        "md.obsidian.Obsidian",
+        "com.raggesilver.BlackBox",
+        "org.gnome.Notes"
+      ]
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities",
+      "apps": [
+        "org.gnome.Boxes",
+        "com.github.tchx84.Flatseal",
+        "org.flameshot.Flameshot",
+        "io.github.flattool.Warp",
+        "com.bitwarden.desktop"
+      ]
+    }
+  ],
+  "last_updated": "2026-12-01"
+}

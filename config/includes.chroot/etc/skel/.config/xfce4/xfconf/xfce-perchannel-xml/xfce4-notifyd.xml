@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="theme" type="string" value="aaykra"/>
+  <property name="position" type="string" value="top-right"/>
+  <property name="opacity" type="int" value="95"/>
+  <property name="timeout" type="int" value="8"/>
+  <property name="width" type="int" value="360"/>
+  <property name="height" type="int" value="100"/>
+  <property name="margins" type="int" value="24"/>
+  <property name="padding" type="int" value="16"/>
+  <property name="border-radius" type="int" value="12"/>
+  <property name="sound-theme" type="string" value="freedesktop"/>
+  <property name="sound-play" type="bool" value="false"/>
+  <property name="urgent-sound" type="bool" value="true"/>
+  <property name="critical-sound" type="bool" value="true"/>
+</channel>

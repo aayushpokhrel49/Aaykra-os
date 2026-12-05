@@ -1,0 +1,11 @@
+[Flatpak Repo]
+Title=Flathub
+Url=https://dl.flathub.org/repo/
+IsAdded=true
+IsFiltered=false
+Description=Flathub is the central repository for Flatpak applications
+Homepage=https://flathub.org
+Icon=https://flathub.org/assets/icon.svg
+DefaultBranch=stable
+CollectionID=org.flathub.Stable
+Priority=1

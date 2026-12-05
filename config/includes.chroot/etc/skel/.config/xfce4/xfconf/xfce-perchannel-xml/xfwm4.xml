@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="theme" type="string" value="Aaykra"/>
+    <property name="button_layout" type="string" value="O|SHMC"/>
+    <property name="titlefont" type="string" value="Inter Bold 10"/>
+    <property name="title_alignment" type="string" value="center"/>
+    <property name="border_width" type="int" value="1"/>
+    <property name="wrap_windows" type="bool" value="true"/>
+    <property name="wrap_workspaces" type="bool" value="true"/>
+    <property name="click_to_focus" type="bool" value="true"/>
+    <property name="focus_new" type="bool" value="true"/>
+    <property name="focus_stealing_prevention" type="int" value="1"/>
+    <property name="raise_on_click" type="bool" value="true"/>
+    <property name="raise_on_focus" type="bool" value="false"/>
+    <property name="cycle_draw_frame" type="bool" value="true"/>
+    <property name="cycle_preview" type="bool" value="false"/>
+    <property name="cycle_raise" type="bool" value="true"/>
+    <property name="cycle_minimized" type="bool" value="true"/>
+    <property name="cycle_tabwin_mode" type="int" value="1"/>
+    <property name="snap_to_border" type="bool" value="true"/>
+    <property name="snap_to_windows" type="bool" value="true"/>
+    <property name="snap_width" type="int" value="10"/>
+    <property name="snap_resistance" type="int" value="10"/>
+    <property name="workspace_count" type="int" value="4"/>
+    <property name="workspace_names" type="array">
+      <value type="string" value="Desktop 1"/>
+      <value type="string" value="Desktop 2"/>
+      <value type="string" value="Desktop 3"/>
+      <value type="string" value="Desktop 4"/>
+    </property>
+    <property name="margin_top" type="int" value="0"/>
+    <property name="margin_bottom" type="int" value="0"/>
+    <property name="margin_left" type="int" value="0"/>
+    <property name="margin_right" type="int" value="0"/>
+    <property name="placement_mode" type="string" value="center"/>
+    <property name="double_click_action" type="string" value="maximize"/>
+    <property name="wheel_workspace_switch" type="bool" value="false"/>
+    <property name="raise_delay" type="int" value="250"/>
+    <property name="inactive_opacity" type="int" value="100"/>
+    <property name="fullscreen_bypass" type="bool" value="true"/>
+  </property>
+  <property name="compositor" type="empty">
+    <property name="enabled" type="bool" value="false"/>
+    <property name="shadows" type="bool" value="false"/>
+    <property name="shadow_opacity" type="int" value="50"/>
+    <property name="shadow_delta_x" type="int" value="0"/>
+    <property name="shadow_delta_y" type="int" value="4"/>
+    <property name="shadow_radius" type="int" value="12"/>
+    <property name="popups_shadow" type="bool" value="false"/>
+    <property name="menus_shadow" type="bool" value="false"/>
+    <property name="popups_opacity" type="int" value="100"/>
+    <property name="frame_opacity" type="int" value="100"/>
+    <property name="inactive_opacity" type="int" value="100"/>
+    <property name="blur_background" type="bool" value="false"/>
+  </property>
+  <property name="zoom" type="empty">
+    <property name="enabled" type="bool" value="true"/>
+    <property name="factor" type="double" value="1.5"/>
+    <property name="step" type="double" value="0.1"/>
+  </property>
+</channel>

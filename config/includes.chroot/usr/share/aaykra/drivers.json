@@ -1,0 +1,78 @@
+{
+  "categories": [
+    {
+      "id": "nvidia",
+      "name": "NVIDIA Graphics",
+      "description": "Proprietary drivers for NVIDIA GPUs",
+      "packages": [
+        "nvidia-driver",
+        "nvidia-driver-libs:i386",
+        "nvidia-vulkan-icd",
+        "nvidia-vulkan-icd:i386",
+        "firmware-nvidia-gsp"
+      ],
+      "requires_reboot": true,
+      "kernel_module": "nvidia"
+    },
+    {
+      "id": "nvidia-open",
+      "name": "NVIDIA Open Kernel Module",
+      "description": "Open kernel module for newer NVIDIA GPUs (Turing+)",
+      "packages": [
+        "nvidia-driver",
+        "nvidia-driver-libs:i386",
+        "nvidia-kernel-open-dkms"
+      ],
+      "requires_reboot": true,
+      "kernel_module": "nvidia"
+    },
+    {
+      "id": "amd-firmware",
+      "name": "AMD Firmware",
+      "description": "Additional firmware for AMD GPUs and APUs",
+      "packages": [
+        "firmware-amd-graphics",
+        "firmware-linux-free"
+      ],
+      "requires_reboot": false
+    },
+    {
+      "id": "intel-firmware",
+      "name": "Intel Firmware",
+      "description": "Firmware for Intel graphics, sound, and Bluetooth",
+      "packages": [
+        "firmware-intel-graphics",
+        "firmware-intel-sound",
+        "firmware-intel-misc",
+        "firmware-sof-signed"
+      ],
+      "requires_reboot": false
+    },
+    {
+      "id": "wifi-firmware",
+      "name": "Wi-Fi Firmware",
+      "description": "Firmware for common Wi-Fi adapters",
+      "packages": [
+        "firmware-iwlwifi",
+        "firmware-realtek",
+        "firmware-brcm80211",
+        "firmware-mediatek",
+        "firmware-atheros",
+        "firmware-qcom-soc",
+        "bluez-firmware"
+      ],
+      "requires_reboot": false
+    },
+    {
+      "id": "microcode",
+      "name": "CPU Microcode",
+      "description": "Processor microcode updates for stability and security",
+      "packages": [
+        "amd64-microcode",
+        "intel-microcode"
+      ],
+      "requires_reboot": true
+    }
+  ],
+  "last_updated": "2026-12-01"
+}

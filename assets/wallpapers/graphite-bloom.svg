@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <defs>
+    <linearGradient id="graphite-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="50%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#374151"/>
+    </linearGradient>
+    <radialGradient id="bloom-glow" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1F2937" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#graphite-gradient)"/>
+  <ellipse cx="1920" cy="1080" rx="1200" ry="800" fill="url(#bloom-glow)"/>
+  <path fill="#4B5563" opacity="0.3" d="M0,1800 Q1920,1600 3840,1800 L3840,2160 L0,2160 Z"/>
+  <path fill="#6B7280" opacity="0.2" d="M0,1900 Q1920,1700 3840,1900 L3840,2160 L0,2160 Z"/>
+  <g fill="#9CA3AF" opacity="0.15">
+    <circle cx="800" cy="400" r="80"/>
+    <circle cx="3000" cy="400" r="60"/>
+    <circle cx="800" cy="1700" r="50"/>
+    <circle cx="3000" cy="1700" r="70"/>
+  </g>
+</svg>

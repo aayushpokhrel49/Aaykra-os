@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Software
+Comment=GNOME Software autostart disabled; starts on demand
+Exec=gnome-software --gapplication-service
+OnlyShowIn=GNOME;Unity;XFCE;
+Hidden=true
+NoDisplay=true
+X-GNOME-Autostart-enabled=false

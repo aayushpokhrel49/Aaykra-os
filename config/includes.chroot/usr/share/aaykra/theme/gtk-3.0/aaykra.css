@@ -1,0 +1,249 @@
+/* Aaykra GTK3 overlay - thin Adwaita named-colour overlay */
+@define-color aaykra_bg @theme_bg_color;
+@define-color aaykra_bg_alt @theme_bg_color;
+@define-color aaykra_bg_hover shade(@theme_bg_color, 0.96);
+@define-color aaykra_bg_active shade(@theme_bg_color, 0.92);
+@define-color aaykra_fg @theme_fg_color;
+@define-color aaykra_fg_muted mix(@theme_fg_color, @theme_bg_color, 0.5);
+@define-color aaykra_fg_subtle mix(@theme_fg_color, @theme_bg_color, 0.35);
+@define-color aaykra_border shade(@theme_bg_color, 0.8);
+@define-color aaykra_border_focus @accent_color;
+@define-color aaykra_primary @accent_color;
+@define-color aaykra_primary_hover shade(@accent_color, 1.15);
+@define-color aaykra_primary_active shade(@accent_color, 1.3);
+@define-color aaykra_primary_fg @accent_bg_color;
+@define-color aaykra_success @success_color;
+@define-color aaykra_warning @warning_color;
+@define-color aaykra_error @error_color;
+@define-color aaykra_info @info_color;
+
+/* Base widget tweaks */
+window, .window {
+  background-color: @aaykra_bg;
+  color: @aaykra_fg;
+}
+
+.headerbar,
+.headerbar.default-decoration {
+  background-color: @aaykra_bg;
+  border-bottom: 1px solid @aaykra_border;
+  border-radius: 12px 12px 0 0;
+  padding: 6px 12px;
+}
+
+.headerbar .title,
+.headerbar .subtitle {
+  color: @aaykra_fg;
+  font-weight: 600;
+}
+
+.button,
+button,
+button.flat {
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-weight: 500;
+  transition: all 120ms ease;
+}
+
+.button.suggested-action,
+button.suggested-action {
+  background-color: @aaykra_primary;
+  color: @aaykra_primary_fg;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.button.suggested-action:hover,
+button.suggested-action:hover {
+  background-color: @aaykra_primary_hover;
+}
+
+.button.suggested-action:active,
+button.suggested-action:active {
+  background-color: @aaykra_primary_active;
+}
+
+.button.destructive-action,
+button.destructive-action {
+  background-color: @aaykra_error;
+  color: white;
+  border: none;
+}
+
+.button.destructive-action:hover,
+button.destructive-action:hover {
+  background-color: shade(@aaykra_error, 1.15);
+}
+
+.entry,
+.entry:focus,
+.textview,
+.textview:focus,
+.spinbutton,
+.spinbutton:focus,
+.combobox,
+.combobox:focus {
+  background-color: @aaykra_bg;
+  color: @aaykra_fg;
+  border: 1px solid @aaykra_border;
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.entry:focus,
+.textview:focus,
+.spinbutton:focus,
+.combobox:focus {
+  border-color: @aaykra_border_focus;
+  box-shadow: 0 0 0 3px alpha(@aaykra_border_focus, 0.2);
+}
+
+.list-row,
+.flow-box-child {
+  border-radius: 8px;
+  margin: 2px 4px;
+}
+
+.list-row:selected,
+.flow-box-child:selected {
+  background-color: @aaykra_primary;
+  color: @aaykra_primary_fg;
+}
+
+.menu,
+.popover,
+.popover.background {
+  background-color: @aaykra_bg;
+  border: 1px solid @aaykra_border;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px @shadow;
+}
+
+.menuitem,
+.menuitem * {
+  border-radius: 6px;
+  padding: 8px 16px;
+}
+
+.menuitem:hover,
+.menuitem:selected {
+  background-color: @aaykra_bg_hover;
+}
+
+.tooltip {
+  background-color: @aaykra_bg_active;
+  color: @aaykra_fg;
+  border: 1px solid @aaykra_border;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 16px @shadow;
+}
+
+.notebook {
+  border: none;
+}
+
+.notebook tab {
+  border-radius: 8px 8px 0 0;
+  padding: 8px 20px;
+  margin: 0 2px;
+}
+
+.notebook tab:selected {
+  background-color: @aaykra_bg;
+  border-bottom: 2px solid @aaykra_primary;
+}
+
+.scale {
+  border-radius: 4px;
+}
+
+.scale.slider {
+  background-color: @aaykra_primary;
+  border-radius: 4px;
+}
+
+.scale.trough {
+  background-color: @aaykra_border;
+  border-radius: 4px;
+}
+
+.progressbar {
+  border-radius: 8px;
+  background-color: @aaykra_border;
+}
+
+.progressbar trough {
+  border-radius: 8px;
+}
+
+.progressbar progress {
+  background-color: @aaykra_primary;
+  border-radius: 8px;
+}
+
+.switch {
+  border-radius: 16px;
+}
+
+.switch slider {
+  background-color: white;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.switch:checked {
+  background-color: @aaykra_primary;
+}
+
+.check,
+.radio {
+  border-radius: 4px;
+  border: 2px solid @aaykra_border;
+}
+
+.check:checked,
+.radio:checked {
+  border-color: @aaykra_primary;
+  background-color: @aaykra_primary;
+}
+
+.scrollbar,
+.scrollbar slider {
+  border-radius: 6px;
+  background-color: transparent;
+}
+
+.scrollbar slider {
+  background-color: @aaykra_border;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+.scrollbar slider:hover {
+  background-color: @aaykra_fg_muted;
+}
+
+.separator {
+  background-color: @aaykra_border;
+}
+
+.frame {
+  border: 1px solid @aaykra_border;
+  border-radius: 12px;
+}
+
+/* Dark mode overrides */
+@media (prefers-color-scheme: dark) {
+  @define-color aaykra_bg @theme_bg_color;
+  @define-color aaykra_bg_alt @theme_bg_color;
+  @define-color aaykra_bg_hover shade(@theme_bg_color, 1.08);
+  @define-color aaykra_bg_active shade(@theme_bg_color, 1.15);
+  @define-color aaykra_fg @theme_fg_color;
+  @define-color aaykra_fg_muted mix(@theme_fg_color, @theme_bg_color, 0.5);
+  @define-color aaykra_fg_subtle mix(@theme_fg_color, @theme_bg_color, 0.35);
+  @define-color aaykra_border shade(@theme_bg_color, 1.4);
+  @define-color aaykra_border_focus @accent_color;
+}

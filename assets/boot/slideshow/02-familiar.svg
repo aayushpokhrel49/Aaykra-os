@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="slide-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#slide-bg)"/>
+  <text x="960" y="300" font-family="Inter, sans-serif" font-size="48" font-weight="600" fill="#FFFFFF" text-anchor="middle">Familiar Desktop</text>
+  <text x="960" y="380" font-family="Inter, sans-serif" font-size="24" fill="#9CA3AF" text-anchor="middle">Bottom-centered panel, Whisker menu, system tray — just like Windows</text>
+  <rect x="560" y="460" width="800" height="400" rx="12" fill="#1E293B" stroke="#334155"/>
+  <text x="960" y="680" font-family="Inter, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle">[ Panel Preview ]</text>
+</svg>

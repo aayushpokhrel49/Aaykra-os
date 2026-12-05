@@ -1,0 +1,170 @@
+{
+  "shortcuts": [
+    {
+      "category": "System",
+      "windows": "Win",
+      "aaykra": "Super",
+      "description": "Open Start Menu (Whisker Menu)"
+    },
+    {
+      "category": "System",
+      "windows": "Win + D",
+      "aaykra": "Super + D",
+      "description": "Show Desktop (toggle)"
+    },
+    {
+      "category": "System",
+      "windows": "Win + E",
+      "aaykra": "Super + E",
+      "description": "Open File Manager (Thunar)"
+    },
+    {
+      "category": "System",
+      "windows": "Win + L",
+      "aaykra": "Super + L",
+      "description": "Lock Screen"
+    },
+    {
+      "category": "System",
+      "windows": "Win + I",
+      "aaykra": "Super + I",
+      "description": "Open Settings (Control Panel)"
+    },
+    {
+      "category": "System",
+      "windows": "Win + A",
+      "aaykra": "Super + A",
+      "description": "Quick Settings / Action Center"
+    },
+    {
+      "category": "System",
+      "windows": "Win + X",
+      "aaykra": "Super + X (custom)",
+      "description": "Power User Menu (not default, configurable)"
+    },
+    {
+      "category": "System",
+      "windows": "Ctrl + Shift + Esc",
+      "aaykra": "Ctrl + Shift + Esc",
+      "description": "Task Manager"
+    },
+    {
+      "category": "System",
+      "windows": "Win + Shift + Esc",
+      "aaykra": "Super + Shift + Esc",
+      "description": "Task Manager (alternative)"
+    },
+    {
+      "category": "Window Management",
+      "windows": "Win + Left/Right",
+      "aaykra": "Super + Left/Right",
+      "description": "Snap Window Left/Right"
+    },
+    {
+      "category": "Window Management",
+      "windows": "Win + Up/Down",
+      "aaykra": "Super + Up/Down",
+      "description": "Maximize / Restore / Minimize"
+    },
+    {
+      "category": "Window Management",
+      "windows": "Win + Shift + Left/Right",
+      "aaykra": "Super + Shift + Left/Right",
+      "description": "Move Window to Monitor"
+    },
+    {
+      "category": "Window Management",
+      "windows": "Alt + Tab",
+      "aaykra": "Alt + Tab",
+      "description": "Switch Apps (with preview via alttab)"
+    },
+    {
+      "category": "Window Management",
+      "windows": "Win + Tab",
+      "aaykra": "Super + Tab",
+      "description": "Task View (fallback to xfwm4 cycle)"
+    },
+    {
+      "category": "Virtual Desktops",
+      "windows": "Win + Ctrl + D",
+      "aaykra": "Super + Ctrl + D (custom)",
+      "description": "New Virtual Desktop"
+    },
+    {
+      "category": "Virtual Desktops",
+      "windows": "Win + Ctrl + Left/Right",
+      "aaykra": "Ctrl + Alt + Left/Right",
+      "description": "Switch Virtual Desktop"
+    },
+    {
+      "category": "Virtual Desktops",
+      "windows": "Win + Ctrl + F4",
+      "aaykra": "Super + Ctrl + F4 (custom)",
+      "description": "Close Virtual Desktop"
+    },
+    {
+      "category": "Screenshots",
+      "windows": "Win + Shift + S",
+      "aaykra": "Super + Shift + S",
+      "description": "Region Screenshot"
+    },
+    {
+      "category": "Screenshots",
+      "windows": "Win + PrtSc",
+      "aaykra": "Print",
+      "description": "Full Screenshot"
+    },
+    {
+      "category": "Screenshots",
+      "windows": "Alt + PrtSc",
+      "aaykra": "Ctrl + Print",
+      "description": "Active Window Screenshot"
+    },
+    {
+      "category": "Media",
+      "windows": "Play/Pause",
+      "aaykra": "XF86AudioPlay",
+      "description": "Play/Pause Media"
+    },
+    {
+      "category": "Media",
+      "windows": "Next Track",
+      "aaykra": "XF86AudioNext",
+      "description": "Next Track"
+    },
+    {
+      "category": "Media",
+      "windows": "Previous Track",
+      "aaykra": "XF86AudioPrev",
+      "description": "Previous Track"
+    },
+    {
+      "category": "Volume",
+      "windows": "Volume Up/Down",
+      "aaykra": "XF86AudioRaiseVolume/LowerVolume",
+      "description": "Volume Control"
+    },
+    {
+      "category": "Volume",
+      "windows": "Mute",
+      "aaykra": "XF86AudioMute",
+      "description": "Mute/Unmute"
+    },
+    {
+      "category": "Brightness",
+      "windows": "Brightness Up/Down",
+      "aaykra": "XF86MonBrightnessUp/Down",
+      "description": "Screen Brightness"
+    }
+  ],
+  "notes": [
+    "Super key = Windows key on most keyboards",
+    "Snap Layouts (Win+Z) not implemented; use Super+Arrows for basic tiling",
+    "Alt+Tab previews provided by 'alttab' daemon with picom compositor",
+    "Task View equivalent: Super+Tab cycles windows with xfwm4 native fallback",
+    "No calendar flyout from panel clock in v1",
+    "Control Panel = xfce4-settings-manager (renamed for familiarity)",
+    "Files = Thunar (renamed for familiarity)",
+    "Software = GNOME Software with Flatpak (Flathub enabled)"
+  ]
+}

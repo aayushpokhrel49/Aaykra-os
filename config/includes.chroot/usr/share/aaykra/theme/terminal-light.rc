@@ -1,0 +1,7 @@
+[Configuration]
+ColorPalette=#1e1e1e;#f44747;#6cc644;#f7c245;#4d9fff;#c070f7;#4ec9b0;#d4d4d4;#808080;#ff6b6b;#98e57a;#ffe066;#7ab0ff;#d89eff;#74f0d8;#ffffff
+ColorForeground=#1e1e1e
+ColorBackground=#ffffff
+ColorCursor=#1e1e1e
+ColorBold=#1e1e1e
+ColorBoldUseDefault=FALSE

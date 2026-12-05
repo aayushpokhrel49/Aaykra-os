@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bluetooth Manager
+Comment=Start Blueman applet only when a Bluetooth adapter exists
+Exec=aaykra-bluetooth-applet
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+StartupNotify=false

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="slide-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#slide-bg)"/>
+  <text x="960" y="300" font-family="Inter, sans-serif" font-size="48" font-weight="600" fill="#FFFFFF" text-anchor="middle">Essential Apps Included</text>
+  <text x="960" y="380" font-family="Inter, sans-serif" font-size="24" fill="#9CA3AF" text-anchor="middle">Firefox ESR, Files, Terminal, Media Player, Office, and more</text>
+  <g transform="translate(960, 540)">
+    <g transform="translate(-200, 0)">
+      <circle cx="0" cy="0" r="50" fill="#3B82F6" opacity="0.3"/>
+      <text y="65" font-family="Inter, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">Firefox</text>
+    </g>
+    <g transform="translate(0, 0)">
+      <circle cx="0" cy="0" r="50" fill="#10B981" opacity="0.3"/>
+      <text y="65" font-family="Inter, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">Files</text>
+    </g>
+    <g transform="translate(200, 0)">
+      <circle cx="0" cy="0" r="50" fill="#8B5CF6" opacity="0.3"/>
+      <text y="65" font-family="Inter, sans-serif" font-size="16" fill="#FFFFFF" text-anchor="middle">Terminal</text>
+    </g>
+  </g>
+</svg>

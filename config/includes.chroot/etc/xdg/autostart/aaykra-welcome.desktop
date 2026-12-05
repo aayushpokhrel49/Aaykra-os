@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Aaykra Welcome
+Comment=First-run welcome and setup
+Exec=aaykra-welcome
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+StartupNotify=false

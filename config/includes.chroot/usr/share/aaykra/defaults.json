@@ -1,0 +1,21 @@
+{
+  "mode": "light",
+  "accent": "blue",
+  "panel": "bottom-center",
+  "compositor": "picom",
+  "wallpaper_light": "morning-current",
+  "wallpaper_dark": "night-current",
+  "theme_light": "Aaykra",
+  "theme_dark": "Aaykra-dark",
+  "icon_theme": "Papirus",
+  "cursor_theme": "DMZ-White",
+  "cursor_size": 24,
+  "font_ui": "Inter 10",
+  "font_mono": "JetBrains Mono 10",
+  "font_document": "Noto Sans 10",
+  "dpi": -1,
+  "antialias": 1,
+  "hinting": 1,
+  "hint_style": "hintslight",
+  "rgba": "rgb"
+}

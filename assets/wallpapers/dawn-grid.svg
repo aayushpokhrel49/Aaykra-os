@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <defs>
+    <linearGradient id="dawn-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="30%" stop-color="#FDE68A"/>
+      <stop offset="60%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <pattern id="grid-pattern" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 L0 0 L0 80" fill="none" stroke="#F59E0B" stroke-width="1" opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#dawn-gradient)"/>
+  <rect width="3840" height="2160" fill="url(#grid-pattern)"/>
+  <ellipse cx="1920" cy="1080" rx="800" ry="500" fill="#FEF3C7" opacity="0.3"/>
+  <ellipse cx="1920" cy="1080" rx="500" ry="300" fill="#FDE68A" opacity="0.2"/>
+</svg>

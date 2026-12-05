@@ -1,0 +1,40 @@
+{
+  "name": "Aaykra",
+  "version": "1.0",
+  "codename": "Aurora",
+  "debian_version": "13.8",
+  "debian_suite": "trixie",
+  "architecture": "amd64",
+  "homepage": "https://github.com/aaykra-os/aaykra",
+  "bug_report_url": "https://github.com/aaykra-os/aaykra/issues",
+  "support_url": "https://github.com/aaykra-os/aaykra/discussions",
+  "logo": {
+    "mark": "/usr/share/aaykra/brand/aaykra-mark.svg",
+    "mark_mono": "/usr/share/aaykra/brand/aaykra-mark-mono.svg",
+    "wordmark": "/usr/share/aaykra/brand/aaykra-wordmark.svg",
+    "lockup": "/usr/share/aaykra/brand/aaykra-lockup.svg"
+  },
+  "iso": {
+    "application": "Aaykra 1.0 Aurora",
+    "preparer": "Aaykra Project <https://github.com/aaykra-os/aaykra>",
+    "publisher": "Aaykra Project",
+    "volume": "AAYKRA_1_0_AMD64"
+  },
+  "live_user": {
+    "username": "aaykra",
+    "fullname": "Aaykra"
+  },
+  "defaults": {
+    "locale": "en_US.UTF-8",
+    "timezone": "Etc/UTC",
+    "keyboard_model": "pc105",
+    "keyboard_layout": "us",
+    "mode": "light",
+    "accent": "blue",
+    "panel_position": "bottom",
+    "panel_alignment": "center",
+    "compositor": "picom",
+    "wallpaper_light": "morning-current",
+    "wallpaper_dark": "night-current"
+  }
+}
