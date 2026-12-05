@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""
+Aaykra Post-Install - Runs inside target after Calamares copies the squashfs.
+Removes live config and installer/live packages, restores stable Debian APT sources.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import apt
+
+# Live-only packages to remove
+LIVE_PACKAGES = [
+    "calamares",
+    "live-boot",
+    "live-config",
+    "live-config-systemd",
+    "live-tools",
+    "aaykra-install",
+]
+
+# Live-only files to remove
+LIVE_FILES = [
+    "/etc/sudoers.d/90-aaykra-live",
+    "/etc/lightdm/lightdm.conf.d/60-aaykra-live.conf",
+    "/etc/xdg/autostart/aaykra-live-session.desktop",
+    "/usr/local/bin/aaykra-install",
+    "/usr/local/share/applications/aaykra-install.desktop",
+]
+
+# Live-only APT sources to remove
+LIVE_SOURCES = [
+    "/etc/apt/sources.list.d/live.list",
+]
+
+
+def run_cmd(cmd: list, check: bool = True) -> subprocess.CompletedProcess:
+    """Run command with logging."""
+    print(f"Running: {' '.join(cmd)}", file=sys.stderr)
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if check and result.returncode != 0:
+        print(f"Command failed: {result.stderr}", file=sys.stderr)
+    return result
+
+
+def remove_live_packages() -> bool:
+    """Remove live-only packages."""
+    print("Removing live-only packages...", file=sys.stderr)
+    cmd = ["apt-get", "remove", "--purge", "-y"] + LIVE_PACKAGES
+    result = run_cmd(cmd, check=False)
+    if result.returncode != 0:
+        print(f"Warning: package removal had issues: {result.stderr}", file=sys.stderr)
+    # Autoremove unused dependencies
+    run_cmd(["apt-get", "autoremove", "-y"], check=False)
+    run_cmd(["apt-get", "autoclean"], check=False)
+    return True
+
+
+def remove_live_files() -> bool:
+    """Remove live-only files."""
+    print("Removing live-only files...", file=sys.stderr)
+    for path in LIVE_FILES:
+        try:
+            if os.path.exists(path):
+                if os.path.isdir(path):
+                    shutil.rmtree(path)
+                else:
+                    os.unlink(path)
+                print(f"Removed: {path}", file=sys.stderr)
+        except OSError as exc:
+            print(f"Warning: failed to remove {path}: {exc}", file=sys.stderr)
+    return True
+
+
+def remove_live_sources() -> bool:
+    """Remove live-only APT sources."""
+    print("Removing live-only APT sources...", file=sys.stderr)
+    for path in LIVE_SOURCES:
+        try:
+            if os.path.exists(path):
+                os.unlink(path)
+                print(f"Removed source: {path}", file=sys.stderr)
+        except OSError as exc:
+            print(f"Warning: failed to remove {path}: {exc}", file=sys.stderr)
+    return True
+
+
+def install_debian_sources() -> bool:
+    """Install stable Debian APT sources."""
+    print("Installing Debian stable sources...", file=sys.stderr)
+    source_content = """Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie trixie-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: http://security.debian.org/debian-security
+Suites: trixie-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+"""
+    try:
+        os.makedirs("/etc/apt/sources.list.d", exist_ok=True)
+        with open("/etc/apt/sources.list.d/debian.sources", "w") as f:
+            f.write(source_content)
+        print("Installed Debian sources", file=sys.stderr)
+        return True
+    except OSError as exc:
+        print(f"Failed to write sources: {exc}", file=sys.stderr)
+        return False
+
+
+def update_apt() -> bool:
+    """Update APT package list."""
+    print("Updating APT package list...", file=sys.stderr)
+    result = run_cmd(["apt-get", "update"], check=False)
+    return result.returncode == 0
+
+
+def main() -> int:
+    print("Aaykra post-install cleanup starting...", file=sys.stderr)
+
+    if os.geteuid() != 0:
+        print("Must run as root", file=sys.stderr)
+        return 1
+
+    steps = [
+        ("Remove live packages", remove_live_packages),
+        ("Remove live files", remove_live_files),
+        ("Remove live sources", remove_live_sources),
+        ("Install Debian sources", install_debian_sources),
+        ("Update APT", update_apt),
+    ]
+
+    for name, func in steps:
+        print(f"=== {name} ===", file=sys.stderr)
+        try:
+            if not func():
+                print(f"Warning: {name} had issues", file=sys.stderr)
+        except Exception as exc:
+            print(f"Error in {name}: {exc}", file=sys.stderr)
+
+    print("Post-install cleanup complete", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

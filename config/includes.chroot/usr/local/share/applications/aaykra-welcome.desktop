@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Aaykra Welcome
+GenericName=Welcome
+Comment=First-run setup and introduction
+Exec=aaykra-welcome
+Icon=aaykra-welcome
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+Keywords=welcome;first run;setup;introduction;help;
+OnlyShowIn=XFCE;

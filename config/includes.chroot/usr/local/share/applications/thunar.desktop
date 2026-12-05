@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+GenericName=File Manager
+Comment=Browse the file system and manage files
+Exec=thunar %U
+Icon=system-file-manager
+Terminal=false
+Categories=System;Utility;Core;FileManager;FileTools;FileManager;X-XFCE;GTK;
+StartupNotify=true
+MimeType=inode/directory;x-content/audio-cdda;x-content/audio-player;x-content/image-dcf;x-content/video-dvd;x-content/video-svcd;x-content/video-vcd;
+Keywords=folder;browser;manager;explorer;thunar;

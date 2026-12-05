@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""
+Aaykra Install - Calamares launcher for live session.
+Removed from installed system by aaykra-postinstall.
+"""
+import os
+import subprocess
+import sys
+
+if __name__ == "__main__":
+    # Launch Calamares with pkexec for root privileges
+    try:
+        subprocess.run(["pkexec", "calamares"], check=True)
+    except subprocess.CalledProcessError as exc:
+        print(f"Calamares exited with code: {exc.returncode}", file=sys.stderr)
+        sys.exit(exc.returncode)
+    except FileNotFoundError:
+        print("Error: Calamares or pkexec not found", file=sys.stderr)
+        sys.exit(1)
+    except KeyboardInterrupt:
+        sys.exit(130)

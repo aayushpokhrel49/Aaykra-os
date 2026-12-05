@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Control Panel
+GenericName=System Settings
+Comment=Configure system settings
+Exec=xfce4-settings-manager
+Icon=aaykra-control-panel
+Terminal=false
+Categories=Settings;System;X-XFCE;GTK;
+StartupNotify=true
+Keywords=settings;preferences;control;panel;display;network;bluetooth;power;appearance;

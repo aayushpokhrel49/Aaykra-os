@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Software
+GenericName=Software
+Comment=Browse and install applications
+Exec=gnome-software %U
+Icon=aaykra-software
+Terminal=false
+Categories=System;Settings;PackageManager;GTK;
+StartupNotify=true
+MimeType=application/x-flatpak;application/x-flatpakref;application/vnd.flatpak.bundle;
+Keywords=install;update;store;flatpak;flathub;app;

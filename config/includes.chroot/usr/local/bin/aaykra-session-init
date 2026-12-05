@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""
+Aaykra Session Initialization - One-shot login initialisation.
+Starts compositor/Alt-Tab, applies paired wallpaper, seeds pointers.
+Exits to keep idle RAM low.
+"""
+import sys
+import os
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.common import setup_logging, get_desktop_mode, get_desktop_accent, is_live_session
+from aaykra.compositor import apply_compositor_on_login
+from aaykra.theme import apply_theme, get_default_wallpapers
+from aaykra.panel import get_current_layout, apply_layout
+
+LOG = setup_logging("aaykra-session-init")
+
+
+def main():
+    LOG.info("Starting Aaykra session initialization")
+
+    # Check if already initialized for this session
+    marker = f"/tmp/aaykra-session-init-{os.getuid()}"
+    if os.path.exists(marker):
+        LOG.info("Session already initialized, exiting")
+        return 0
+
+    try:
+        # Get saved preferences
+        mode = get_desktop_mode()
+        accent = get_desktop_accent()
+
+        LOG.info("Applying theme: mode=%s, accent=%s", mode, accent)
+
+        # Apply theme (mode, accent, wallpapers)
+        wallpaper_light, wallpaper_dark = get_default_wallpapers()
+        from aaykra.theme import apply_theme
+        if not apply_theme(mode, accent, wallpaper_light, wallpaper_dark):
+            LOG.warning("Theme application had issues")
+
+        # Apply compositor
+        from aaykra.compositor import apply_compositor_on_login
+        if not apply_compositor_on_login():
+            LOG.warning("Compositor application had issues")
+
+        # Apply panel layout
+        current_layout = get_current_layout()
+        from aaykra.panel import apply_layout
+        if not apply_layout(current_layout):
+            LOG.warning("Panel layout application had issues")
+
+        # Create marker
+        with open(f"/tmp/aaykra-session-init-{os.getuid()}", "w") as f:
+            f.write("1\n")
+
+        LOG.info("Session initialization complete")
+        return 0
+
+    except Exception as exc:
+        print(f"Session init failed: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

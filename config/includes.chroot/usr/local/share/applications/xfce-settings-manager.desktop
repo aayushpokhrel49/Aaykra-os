@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Settings manager for Xfce desktop environment
+Exec=xfce4-settings-manager
+Icon=xfce4-settings-manager
+Terminal=false
+Categories=Settings;DesktopSettings;X-XFCE;GTK;
+StartupNotify=true
+NoDisplay=true

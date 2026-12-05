@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""
+Aaykra Quick Settings - GTK3 anchored popup for panel launcher.
+"""
+import sys
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.quick_settings import show_quick_settings
+
+if __name__ == "__main__":
+    # Create a minimal anchor window if needed
+    anchor = None
+    if len(sys.argv) > 1 and sys.argv[1] == "--anchor":
+        # Could parse window ID
+        pass
+
+    popup = show_quick_settings(anchor)
+    Gtk.main()

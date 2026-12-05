@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""
+Aaykra Welcome - First-run setup and introduction.
+"""
+import sys
+import os
+
+# Add our library to path
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.welcome import run_welcome, is_first_run
+
+if __name__ == "__main__":
+    # Check if already run (unless forced)
+    if not is_first_run() and "--force" not in sys.argv:
+        print("Welcome already completed. Use --force to run again.")
+        sys.exit(0)
+
+    sys.exit(run_welcome())

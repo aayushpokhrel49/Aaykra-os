@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""
+Aaykra Theme - Mode, accent, wallpaper-pair, terminal, GTK/Qt consistency.
+"""
+import sys
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.theme import apply_theme, apply_gtk_theme, apply_terminal_theme, apply_firefox_mode, apply_qt_theme, apply_accent, apply_wallpaper, VALID_MODES, VALID_ACCENTS
+from aaykra.common import get_desktop_mode, get_desktop_accent
+
+
+def print_usage():
+    print("Usage: aaykra-theme <command> [args]", file=sys.stderr)
+    print("Commands:", file=sys.stderr)
+    print("  mode <light|dark>           Set desktop mode", file=sys.stderr)
+    print("  accent <color>              Set accent color", file=sys.stderr)
+    print("  wallpaper <id> <light|dark> Set wallpaper for mode", file=sys.stderr)
+    print("  apply <mode> <accent>       Apply complete theme", file=sys.stderr)
+    print("  current                     Show current settings", file=sys.stderr)
+    print("", file=sys.stderr)
+    print(f"Valid modes: {', '.join(sorted(VALID_MODES))}", file=sys.stderr)
+    print(f"Valid accents: {', '.join(sorted(VALID_ACCENTS))}", file=sys.stderr)
+
+
+def main():
+    if len(sys.argv) < 2:
+        print_usage()
+        sys.exit(1)
+
+    cmd = sys.argv[1]
+
+    if cmd == "current":
+        from aaykra.common import get_desktop_mode, get_desktop_accent
+        mode = get_desktop_mode()
+        accent = get_desktop_accent()
+        print(f"Mode: {mode}")
+        print(f"Accent: {accent}")
+        return 0
+
+    if cmd == "mode":
+        if len(sys.argv) < 3:
+            print("Usage: aaykra-theme mode <light|dark>", file=sys.stderr)
+            sys.exit(1)
+        mode = sys.argv[2]
+        from aaykra.common import set_desktop_mode
+        if set_desktop_mode(mode):
+            print(f"Mode set to: {mode}")
+            return 0
+        else:
+            print(f"Failed to set mode: {mode}", file=sys.stderr)
+            sys.exit(1)
+
+    if cmd == "accent":
+        if len(sys.argv) < 3:
+            print("Usage: aaykra-theme accent <color>", file=sys.stderr)
+            sys.exit(1)
+        accent = sys.argv[2]
+        from aaykra.theme import apply_accent
+        if apply_accent(accent):
+            print(f"Accent set to: {accent}")
+            return 0
+        else:
+            print(f"Failed to set accent: {accent}", file=sys.stderr)
+            sys.exit(1)
+
+    if cmd == "wallpaper":
+        if len(sys.argv) < 4:
+            print("Usage: aaykra-theme wallpaper <id> <light|dark>", file=sys.stderr)
+            sys.exit(1)
+        wallpaper_id = sys.argv[2]
+        mode = sys.argv[3]
+        from aaykra.theme import apply_wallpaper
+        if apply_wallpaper(wallpaper_id, mode):
+            print(f"Wallpaper {wallpaper_id} set for {mode} mode")
+            return 0
+        else:
+            print(f"Failed to set wallpaper", file=sys.stderr)
+            sys.exit(1)
+
+    if cmd == "apply":
+        if len(sys.argv) < 4:
+            print("Usage: aaykra-theme apply <mode> <accent>", file=sys.stderr)
+            sys.exit(1)
+        mode = sys.argv[2]
+        accent = sys.argv[3]
+        from aaykra.theme import apply_theme
+        if apply_theme(mode, accent):
+            print(f"Theme applied: {mode} mode, {accent} accent")
+            return 0
+        else:
+            print(f"Failed to apply theme", file=sys.stderr)
+            sys.exit(1)
+
+    print(f"Unknown command: {cmd}", file=sys.stderr)
+    print_usage()
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

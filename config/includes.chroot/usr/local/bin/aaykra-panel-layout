@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""
+Aaykra Panel Layout - Apply bottom/top × left/center layout and restart panel.
+"""
+import sys
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.panel import get_available_layouts, get_current_layout, apply_layout, get_layout_display_name
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: aaykra-panel-layout <layout|list|current>", file=sys.stderr)
+        sys.exit(1)
+
+    cmd = sys.argv[1]
+
+    if cmd == "list":
+        layouts = get_available_layouts()
+        for name in layouts:
+            current = " (current)" if name == get_current_layout() else ""
+            print(f"  {name}{current}")
+        return 0
+
+    if cmd == "current":
+        print(get_current_layout())
+        return 0
+
+    layout = cmd
+    if layout not in get_available_layouts():
+        print(f"Invalid layout: {layout}", file=sys.stderr)
+        print("Available:", ", ".join(get_available_layouts().keys()), file=sys.stderr)
+        sys.exit(1)
+
+    if apply_layout(layout):
+        print(f"Applied layout: {layout}")
+        return 0
+    else:
+        print(f"Failed to apply layout: {layout}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

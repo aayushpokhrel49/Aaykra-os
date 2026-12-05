@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""
+Aaykra Live Session - Desktop shortcut, install-boot flag, first-run live state.
+"""
+import os
+import shutil
+import sys
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.live import is_live_session, is_install_boot, set_install_boot, get_live_username
+from aaykra.common import LOG
+
+DESKTOP_DIR = os.path.expanduser("~/Desktop")
+INSTALL_LAUNCHER = "/usr/local/share/applications/aaykra-install.desktop"
+DESKTOP_LAUNCHER = os.path.join(DESKTOP_DIR, "aaykra-install.desktop")
+INSTALL_BOOT_FLAG = "/run/live/install-boot"
+
+
+def main():
+    if not is_live_session():
+        LOG.info("Not in live session, exiting")
+        return 0
+
+    # Ensure Desktop directory exists
+    os.makedirs(DESKTOP_DIR, exist_ok=True)
+
+    # Copy installer to Desktop
+    if os.path.exists(INSTALL_LAUNCHER):
+        try:
+            shutil.copy2(INSTALL_LAUNCHER, DESKTOP_LAUNCHER)
+            os.chmod(DESKTOP_LAUNCHER, 0o755)
+            LOG.info("Copied installer to Desktop")
+        except Exception as exc:
+            print(f"Failed to copy installer: {exc}", file=sys.stderr)
+
+    # Check for install-boot flag (set by Calamares post-install)
+    if os.path.exists("/run/live/install-boot"):
+        print("Install boot detected - first boot after installation")
+        # Could trigger first-boot setup here
+        # Clean up the flag
+        try:
+            os.unlink("/run/live/install-boot")
+        except Exception:
+            pass
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

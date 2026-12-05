@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Install Aaykra
+GenericName=OS Installer
+Comment=Install Aaykra to your hard drive
+Exec=aaykra-install
+Icon=aaykra-install
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+Keywords=install;setup;calamares;live;
+OnlyShowIn=XFCE;
