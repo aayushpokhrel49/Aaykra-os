@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""
+Aaykra Benchmark - RAM, process, and boot-time report for the release checklist.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.common import setup_logging
+
+LOG = setup_logging("aaykra-benchmark")
+
+
+def get_memory_info() -> dict:
+    """Get memory usage information."""
+    try:
+        with open("/proc/meminfo", "r") as f:
+            meminfo = {}
+            for line in f:
+                if ":" in line:
+                    key, val = line.split(":", 1)
+                    meminfo[key.strip()] = val.strip()
+
+        total_kb = int(meminfo.get("MemTotal", "0").split()[0])
+        available_kb = int(meminfo.get("MemAvailable", "0").split()[0])
+        used_kb = total_kb - available_kb
+
+        return {
+            "total_mb": round(total_kb / 1024, 1),
+            "available_mb": round(available_kb / 1024, 1),
+            "used_mb": round(used_kb / 1024, 1),
+            "percent_used": round((used_kb / total_kb) * 100, 1) if total_kb > 0 else 0,
+        }
+    except Exception as exc:
+        LOG.error("Failed to get memory info: %s", exc)
+        return {}
+
+
+def get_process_count() -> int:
+    """Get total process count."""
+    try:
+        result = subprocess.run(["ps", "aux"], capture_output=True, text=True, check=True)
+        # Subtract 1 for header line
+        return len(result.stdout.strip().splitlines()) - 1
+    except Exception as exc:
+        LOG.error("Failed to get process count: %s", exc)
+        return 0
+
+
+def get_boot_time() -> dict:
+    """Get boot time information."""
+    try:
+        # systemd-analyze
+        result = subprocess.run(
+            ["systemd-analyze"], capture_output=True, text=True, check=False
+        )
+        boot_time = result.stdout.strip() if result.returncode == 0 else "unknown"
+
+        # systemd-analyze blame (top 10)
+        result = subprocess.run(
+            ["systemd-analyze", "blame"], capture_output=True, text=True, check=False
+        )
+        blame = result.stdout.strip().splitlines()[:10] if result.returncode == 0 else []
+
+        # systemd-analyze critical-chain
+        result = subprocess.run(
+            ["systemd-analyze", "critical-chain"], capture_output=True, text=True, check=False
+        )
+        critical = result.stdout.strip() if result.returncode == 0 else "unknown"
+
+        return {
+            "total": boot_time,
+            "top_services": blame,
+            "critical_chain": critical,
+        }
+    except Exception as exc:
+        LOG.error("Failed to get boot time: %s", exc)
+        return {}
+
+
+def get_zram_info() -> dict:
+    """Get zram swap information."""
+    try:
+        result = subprocess.run(["zramctl"], capture_output=True, text=True, check=False)
+        return {"zramctl": result.stdout.strip() if result.returncode == 0 else "not available"}
+    except Exception:
+        return {"zramctl": "not available"}
+
+
+def get_disk_info() -> dict:
+    """Get disk usage for root filesystem."""
+    try:
+        result = subprocess.run(
+            ["df", "-h", "/"], capture_output=True, text=True, check=True
+        )
+        lines = result.stdout.strip().splitlines()
+        if len(lines) >= 2:
+            parts = lines[1].split()
+            return {
+                "filesystem": parts[0],
+                "size": parts[1],
+                "used": parts[2],
+                "available": parts[3],
+                "use_percent": parts[4],
+                "mounted_on": parts[5],
+            }
+    except Exception as exc:
+        LOG.error("Failed to get disk info: %s", exc)
+    return {}
+
+
+def main() -> int:
+    print("=== Aaykra Benchmark Report ===")
+    print()
+
+    # Memory
+    mem = get_memory_info()
+    if mem:
+        print(f"Memory:")
+        print(f"  Total:    {mem['total_mb']} MB")
+        print(f"  Used:     {mem['used_mb']} MB ({mem['percent_used']}%)")
+        print(f"  Available: {mem['available_mb']} MB")
+        print()
+
+    # Processes
+    proc_count = get_process_count()
+    print(f"Processes: {proc_count}")
+    print()
+
+    # Boot time
+    boot = get_boot_time()
+    if boot:
+        print(f"Boot Time: {boot['total']}")
+        if boot.get("top_services"):
+            print("  Top services by init time:")
+            for svc in boot["top_services"]:
+                print(f"    {svc}")
+        print()
+
+    # zram
+    zram = get_zram_info()
+    if zram.get("zramctl") and zram["zramctl"] != "not available":
+        print("zram:")
+        for line in zram["zramctl"].splitlines():
+            print(f"  {line}")
+        print()
+
+    # Disk
+    disk = get_disk_info()
+    if disk:
+        print(f"Disk (/):")
+        print(f"  Size: {disk['size']}, Used: {disk['used']}, Avail: {disk['available']} ({disk['use_percent']})")
+        print()
+
+    # Output JSON for CI
+    report = {
+        "memory": mem,
+        "process_count": proc_count,
+        "boot_time": boot,
+        "zram": zram,
+        "disk": disk,
+    }
+
+    output_path = Path("/tmp/aaykra-benchmark.json")
+    try:
+        output_path.write_text(json.dumps(report, indent=2))
+        print(f"JSON report written to {output_path}")
+    except Exception as exc:
+        LOG.error("Failed to write JSON report: %s", exc)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

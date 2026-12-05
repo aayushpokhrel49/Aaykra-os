@@ -1,0 +1,20 @@
+# Aaykra zramswap configuration
+# zstd, 50% RAM, priority 100
+
+# Algorithm
+ALGORITHM=zstd
+
+# Percent of RAM
+PERCENT=50
+
+# Priority
+PRIORITY=100
+
+# Memory limit (0 = no limit)
+MEM_LIMIT=0
+
+# Compression level (1-19 for zstd)
+COMPRESSION_LEVEL=3
+
+# Devices (0 = one per CPU)
+DEVICES=0

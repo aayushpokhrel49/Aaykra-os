@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""
+Aaykra Bluetooth Applet - Starts Blueman only when a Bluetooth adapter exists.
+"""
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.common import setup_logging
+
+LOG = setup_logging("aaykra-bluetooth-applet")
+
+
+def has_bluetooth_adapter() -> bool:
+    """Check if system has a Bluetooth adapter."""
+    try:
+        # Check hci devices
+        result = subprocess.run(
+            ["hciconfig"], capture_output=True, text=True, check=False
+        )
+        if result.returncode == 0 and "hci" in result.stdout:
+            return True
+
+        # Check via bluetoothctl
+        result = subprocess.run(
+            ["bluetoothctl", "list"], capture_output=True, text=True, check=False
+        )
+        if result.returncode == 0 and "Controller" in result.stdout:
+            return True
+
+        # Check /sys/class/bluetooth
+        bt_path = Path("/sys/class/bluetooth")
+        if bt_path.exists() and any(bt_path.iterdir()):
+            return True
+
+    except Exception:
+        pass
+    return False
+
+
+def main() -> int:
+    if not has_bluetooth_adapter():
+        LOG.info("No Bluetooth adapter found, exiting")
+        return 0
+
+    # Start Blueman applet
+    try:
+        LOG.info("Bluetooth adapter found, starting Blueman applet")
+        os.execvp("blueman-applet", ["blueman-applet"])
+    except FileNotFoundError:
+        LOG.error("blueman-applet not found")
+        return 1
+    except Exception as exc:
+        LOG.error("Failed to start blueman-applet: %s", exc)
+        return 1
+
+
+if __name__ == "__main__":
+    from pathlib import Path
+    sys.exit(main())

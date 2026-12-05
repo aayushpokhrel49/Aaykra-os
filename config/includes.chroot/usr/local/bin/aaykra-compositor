@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""
+Aaykra Compositor - Switches picom+alttab and xfwm4-native presets at runtime.
+"""
+import sys
+
+sys.path.insert(0, "/usr/local/lib")
+
+from aaykra.compositor import get_compositor_status, set_compositor, apply_compositor_on_login
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print("Usage: aaykra-compositor <status|picom|xfwm4|apply>", file=sys.stderr)
+        return 1
+
+    cmd = sys.argv[1]
+
+    if cmd == "status":
+        status = get_compositor_status()
+        print(f"Active: {status['active']}")
+        print(f"Picom running: {status['picom_running']}")
+        print(f"xfwm4 compositor: {status['xfwm4_compositor']}")
+        print(f"alttab running: {status['alttab_running']}")
+        return 0
+
+    if cmd == "picom":
+        if set_compositor("picom"):
+            print("Switched to picom + alttab")
+            return 0
+        else:
+            print("Failed to switch to picom", file=sys.stderr)
+            return 1
+
+    if cmd == "xfwm4":
+        if set_compositor("xfwm4"):
+            print("Switched to xfwm4 native")
+            return 0
+        else:
+            print("Failed to switch to xfwm4", file=sys.stderr)
+            return 1
+
+    if cmd == "apply":
+        if apply_compositor_on_login():
+            print("Applied saved compositor setting")
+            return 0
+        else:
+            print("Failed to apply compositor", file=sys.stderr)
+            return 1
+
+    print(f"Unknown command: {cmd}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
