@@ -35,7 +35,6 @@ xserver-xorg-core
 xserver-xorg-input-libinput
 xserver-xorg-video-amdgpu
 xserver-xorg-video-nouveau
-xserver-xorg-video-qxl
 xserver-xorg-video-vesa
 xfce4-docklike-plugin
 xfce4-notifyd
