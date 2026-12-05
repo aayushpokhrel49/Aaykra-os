@@ -1,0 +1,23 @@
+# Aaykra syslinux live entries template
+# Used by live-build to generate live entries
+
+label live
+    menu label ^Start Aaykra (Live)
+    menu default
+    kernel /live/vmlinuz
+    append boot=live components quiet splash username=aaykra hostname=aaykra locales=en_US.UTF-8 keyboard-layouts=us timezone=Etc/UTC initrd=/live/initrd.img
+
+label safe
+    menu label Start Aaykra (^Safe Graphics)
+    kernel /live/vmlinuz
+    append boot=live components quiet splash username=aaykra hostname=aaykra locales=en_US.UTF-8 keyboard-layouts=us timezone=Etc/UTC nomodeset xforcevesa initrd=/live/initrd.img
+
+label install
+    menu label ^Install Aaykra
+    kernel /live/vmlinuz
+    append boot=live components quiet splash username=aaykra hostname=aaykra locales=en_US.UTF-8 keyboard-layouts=us timezone=Etc/UTC only_install=1 initrd=/live/initrd.img
+
+label verify
+    menu label ^Verify Medium
+    kernel /live/vmlinuz
+    append boot=live components quiet splash username=aaykra hostname=aaykra locales=en_US.UTF-8 keyboard-layouts=us timezone=Etc/UTC integrity-check initrd=/live/initrd.img
