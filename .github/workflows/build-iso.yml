@@ -106,7 +106,7 @@ jobs:
             --env AAYKRA_BUILD_IMAGE="${AAYKRA_BUILD_IMAGE}" \
             --env AAYKRA_BUILD_IMAGE_DIGEST="${AAYKRA_BUILD_IMAGE_DIGEST}" \
             "${AAYKRA_BUILD_IMAGE}" \
-            /work/scripts/ci-build.sh
+            bash -c 'apt-get update && apt-get install -y --no-install-recommends git && /work/scripts/ci-build.sh'
 
       - name: Show build output
         run: ls -lh out
