@@ -56,7 +56,7 @@ cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes with all components.
 Types: deb
 URIs: http://deb.debian.org/debian
-Suites: trixie trixie-updates
+Suites: trixie trixie-updates trixie-security
 Components: main contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
