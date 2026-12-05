@@ -54,9 +54,10 @@ echo "Selected KEYRING: ${KEYRING}" >&2
 
 cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes with all components.
+# Debian 13 (trixie) does not have a separate security repository.
 Types: deb
 URIs: http://deb.debian.org/debian
-Suites: trixie trixie-updates trixie-security
+Suites: trixie trixie-updates
 Components: main contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
