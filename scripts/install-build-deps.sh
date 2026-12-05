@@ -66,8 +66,8 @@ cat "${VERIFY_SOURCES}" >&2
 
 # Show all sources
 echo "All sources after creation:" >&2
-find /etc/apt/sources.list.d -name '*.sources' -type f -exec cat {} \; 2>/dev/null >&2
-find /etc/apt/sources.list.d -name '*.list' -type f -exec cat {} \; 2>/dev/null >&2
+find /etc/apt/sources.list.d -name '*.sources' -type f -exec cat {} \; 2>/dev/null >&2 || true
+find /etc/apt/sources.list.d -name '*.list' -type f -exec cat {} \; 2>/dev/null >&2 || true
 
 apt-get update \
     -o Acquire::Retries=3 \
