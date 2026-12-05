@@ -39,11 +39,11 @@ fi
 
 cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes used to verify package names.
-# Main is already configured by the Debian container image.
+# Includes main, contrib, non-free, non-free-firmware for full package availability.
 Types: deb
 URIs: http://deb.debian.org/debian
 Suites: trixie trixie-updates
-Components: contrib non-free non-free-firmware
+Components: main contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
 
