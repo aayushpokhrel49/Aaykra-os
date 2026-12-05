@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install validators
         run: |
@@ -53,7 +53,7 @@ jobs:
     timeout-minutes: 360
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -112,7 +112,7 @@ jobs:
         run: ls -lh out
 
       - name: Upload single-ISO artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: aaykra-iso-${{ github.sha }}
           path: out/*
@@ -129,10 +129,10 @@ jobs:
       contents: write
     steps:
       - name: Check out release helper
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download single-ISO artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: aaykra-iso-${{ github.sha }}
           path: out
