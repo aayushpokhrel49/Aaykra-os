@@ -1,14 +1,12 @@
-# Firmware consolidated in firmware-linux (non-free-firmware) and firmware-linux-free.
-# firmware-linux (non-free-firmware) pulls: amdgpu, iwlwifi, rtlwifi, brcm80211, etc.
-# firmware-linux-nonfree pulls: nvidia, amdgpu firmware, etc.
-# firmware-linux-free: free firmware only.
-# Microcode packages (amd64-microcode, intel-microcode) are in oldoldstable only;
-# microcode updates are now delivered via linux-firmware / linux-image in trixie.
+# Firmware packages available in Debian 13 (trixie).
+# firmware-linux and firmware-linux-nonfree are in non-free-firmware component.
+# firmware-linux-free is in main.
+# nvidia firmware packages (firmware-nvidia-graphics, firmware-nvidia-gsp) are NOT available in trixie.
+# Use nouveau driver for NVIDIA cards instead.
 # bluez-firmware is included in bluez package in trixie.
+# Microcode updates are delivered via linux-image in trixie.
 
 firmware-linux-free
-firmware-linux-nonfree
 firmware-linux
-firmware-nvidia-graphics
-firmware-nvidia-gsp
+firmware-linux-nonfree
 firmware-sof-signed
