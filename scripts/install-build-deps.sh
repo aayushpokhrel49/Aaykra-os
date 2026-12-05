@@ -39,7 +39,7 @@ done
 
 # Check which keyring files exist
 echo "Checking keyring files:" >&2
-ls -la /usr/share/keyrings/debian-archive-keyring* 2>&1 | head -20 >&2
+find /usr/share/keyrings -name 'debian-archive-keyring*' -type f 2>&1 | head -20 >&2
 
 # Detect which keyring file exists
 if [[ -f /usr/share/keyrings/debian-archive-keyring.pgp ]]; then
