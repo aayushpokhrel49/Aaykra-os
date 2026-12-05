@@ -29,24 +29,23 @@ export LC_ALL=C.UTF-8
 
 VERIFY_SOURCES="/etc/apt/sources.list.d/aaykra-verify.sources"
 
-# Detect the keyring format used by the existing Debian source
-EXISTING_SOURCE=$(find /etc/apt/sources.list.d -name '*.sources' -exec grep -l 'URIs: http://deb.debian.org/debian' {} \; 2>/dev/null | head -1)
-if [[ -n "${EXISTING_SOURCE}" ]]; then
-    KEYRING=$(grep 'Signed-By:' "${EXISTING_SOURCE}" | head -1 | sed 's/.*Signed-By: *//')
-else
-    KEYRING="/usr/share/keyrings/debian-archive-keyring.pgp"
-fi
+# Remove any existing sources for deb.debian.org to avoid conflicts
+find /etc/apt/sources.list.d -name '*.sources' -o -name '*.list' | while read -r f; do
+    if grep -q 'deb.debian.org/debian' "$f" 2>/dev/null; then
+        echo "Removing existing source: $f"
+        rm -f "$f"
+    fi
+done
 
-# Only add the additional components (contrib, non-free, non-free-firmware)
-# The main component is already provided by the existing Debian source
+# Use the .pgp keyring which is standard in Debian trixie
+KEYRING="/usr/share/keyrings/debian-archive-keyring.pgp"
+
 cat >"${VERIFY_SOURCES}" <<EOF
-# Build-host only. Official Debian trixie indexes used to verify package names.
-# Adds contrib, non-free, non-free-firmware components.
-# Main component is provided by the existing Debian source.
+# Build-host only. Official Debian trixie indexes with all components.
 Types: deb
 URIs: http://deb.debian.org/debian
 Suites: trixie trixie-updates
-Components: contrib non-free non-free-firmware
+Components: main contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
 
