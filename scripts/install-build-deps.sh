@@ -37,8 +37,14 @@ find /etc/apt/sources.list.d -name '*.sources' -o -name '*.list' | while read -r
     fi
 done
 
-# Use the .pgp keyring which is standard in Debian trixie
-KEYRING="/usr/share/keyrings/debian-archive-keyring.pgp"
+# Detect which keyring file exists
+if [[ -f /usr/share/keyrings/debian-archive-keyring.pgp ]]; then
+    KEYRING="/usr/share/keyrings/debian-archive-keyring.pgp"
+elif [[ -f /usr/share/keyrings/debian-archive-keyring.gpg ]]; then
+    KEYRING="/usr/share/keyrings/debian-archive-keyring.gpg"
+else
+    KEYRING="/usr/share/keyrings/debian-archive-keyring.gpg"
+fi
 
 cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes with all components.
@@ -48,6 +54,9 @@ Suites: trixie trixie-updates
 Components: main contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
+
+echo "Using KEYRING: ${KEYRING}" >&2
+cat "${VERIFY_SOURCES}" >&2
 
 apt-get update \
     -o Acquire::Retries=3 \
