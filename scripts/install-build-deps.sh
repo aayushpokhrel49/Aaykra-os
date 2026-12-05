@@ -31,27 +31,24 @@ VERIFY_SOURCES="/etc/apt/sources.list.d/aaykra-verify.sources"
 
 # Detect the keyring format used by the existing Debian source
 EXISTING_SOURCE=$(find /etc/apt/sources.list.d -name '*.sources' -exec grep -l 'URIs: http://deb.debian.org/debian' {} \; 2>/dev/null | head -1)
-echo "DEBUG: EXISTING_SOURCE=${EXISTING_SOURCE}" >&2
 if [[ -n "${EXISTING_SOURCE}" ]]; then
     KEYRING=$(grep 'Signed-By:' "${EXISTING_SOURCE}" | head -1 | sed 's/.*Signed-By: *//')
-    echo "DEBUG: KEYRING=${KEYRING}" >&2
 else
     KEYRING="/usr/share/keyrings/debian-archive-keyring.pgp"
-    echo "DEBUG: Using default KEYRING=${KEYRING}" >&2
 fi
 
+# Only add the additional components (contrib, non-free, non-free-firmware)
+# The main component is already provided by the existing Debian source
 cat >"${VERIFY_SOURCES}" <<EOF
 # Build-host only. Official Debian trixie indexes used to verify package names.
-# Includes main, contrib, non-free, non-free-firmware for full package availability.
+# Adds contrib, non-free, non-free-firmware components.
+# Main component is provided by the existing Debian source.
 Types: deb
 URIs: http://deb.debian.org/debian
 Suites: trixie trixie-updates
-Components: main contrib non-free non-free-firmware
+Components: contrib non-free non-free-firmware
 Signed-By: ${KEYRING}
 EOF
-
-echo "DEBUG: Created ${VERIFY_SOURCES} with KEYRING=${KEYRING}" >&2
-cat "${VERIFY_SOURCES}" >&2
 
 apt-get update \
     -o Acquire::Retries=3 \
