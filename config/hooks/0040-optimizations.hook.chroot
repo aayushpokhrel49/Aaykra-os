@@ -1,0 +1,45 @@
+#!/bin/bash
+# Aaykra hook 0040: journald cap, NetworkManager connectivity off, apt/flatpak cache hygiene
+
+set -e
+
+# journald cap
+mkdir -p /etc/systemd/journald.conf.d
+cat > /etc/systemd/journald.conf.d/50-aaykra.conf <<'EOF'
+[Journal]
+SystemMaxUse=200M
+RuntimeMaxUse=32M
+MaxFileSec=1month
+Compress=yes
+ForwardToSyslog=no
+EOF
+
+# NetworkManager connectivity off
+mkdir -p /etc/NetworkManager/conf.d
+cat > /etc/NetworkManager/conf.d/99-aaykra.conf <<'EOF'
+[connectivity]
+enabled=false
+
+[device]
+wifi.scan-rand-mac-address=yes
+
+[main]
+dns=systemd-resolved
+EOF
+
+# apt cache hygiene - remove lists after install
+cat > /etc/apt/apt.conf.d/99aaykra-clean <<'EOF'
+APT::Clean-Installed "true";
+Dir::Cache::pkgcache "";
+Dir::Cache::srcpkgcache "";
+EOF
+
+# flatpak cache hygiene
+mkdir -p /etc/flatpak
+cat > /etc/flatpak/installations.d/flathub.conf <<'EOF'
+[flathub]
+CacheMaxAge=7
+CacheMaxSize=512MB
+EOF
+
+echo "Optimizations applied"

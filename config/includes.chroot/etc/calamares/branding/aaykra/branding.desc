@@ -1,0 +1,80 @@
+# Aaykra Calamares branding descriptor
+
+componentName: "Aaykra"
+version: "1.0"
+codename: "Aurora"
+windowTitle: "Aaykra Installer"
+windowIcon: "/usr/share/aaykra/brand/aaykra-install.svg"
+windowSize: "800x600"
+windowFixedSize: true
+windowExpand: false
+
+# Welcome screen
+welcomeScreen:
+  title: "Welcome to Aaykra"
+  subtitle: "A familiar, polished Debian experience"
+  logo: "/usr/share/calamares/branding/aaykra/logo.png"
+  background: "/usr/share/calamares/branding/aaykra/background.png"
+
+# Slideshow
+slideshow:
+  slide-01: "/usr/share/calamares/branding/aaykra/slide-01.jpg"
+  slide-02: "/usr/share/calamares/branding/aaykra/slide-02.jpg"
+  slide-03: "/usr/share/calamares/branding/aaykra/slide-03.jpg"
+  slideDuration: 30
+
+# Branding colors (match design tokens)
+colors:
+  background: "#0F172A"
+  primary: "#3B82F6"
+  secondary: "#8B5CF6"
+  accent: "#EC4899"
+  text: "#F8FAFC"
+  textMuted: "#94A3B8"
+  border: "#334155"
+  buttonBackground: "#3B82F6"
+  buttonText: "#FFFFFF"
+  buttonHover: "#2563EB"
+  buttonPressed: "#1D4ED8"
+
+# Fonts
+fonts:
+  family: "Inter"
+  size: 10
+  headingSize: 18
+  titleSize: 24
+
+# Step rail
+stepRail:
+  showNumbers: true
+  showIcons: true
+  iconSize: 24
+  spacing: 8
+  activeColor: "#3B82F6"
+  completedColor: "#10B981"
+  pendingColor: "#64748B"
+
+# Buttons
+buttons:
+  backText: "Back"
+  nextText: "Next"
+  installText: "Install"
+  cancelText: "Cancel"
+  doneText: "Finish"
+  width: 120
+  height: 40
+  radius: 8
+
+# Progress bar
+progressBar:
+  height: 6
+  radius: 3
+  background: "#1E293B"
+  foreground: "#3B82F6"
+
+# Messages
+messages:
+  installStarted: "Installing Aaykra..."
+  installFinished: "Installation complete"
+  rebootRequired: "Installation complete. Please reboot."
+  error: "An error occurred"

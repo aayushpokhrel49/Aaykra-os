@@ -1,0 +1,25 @@
+#!/bin/bash
+# Aaykra hook 0050: Add system Flathub remote from vendored metadata; no app installs
+
+set -e
+
+FLATPAK_REPO="/usr/share/aaykra/flatpak/flathub.flatpakrepo"
+
+if [ ! -f "$FLATPAK_REPO" ]; then
+    echo "Flathub repo metadata not found: $FLATPAK_REPO" >&2
+    exit 1
+fi
+
+# Add Flathub remote system-wide
+flatpak remote-add --if-not-exists --system flathub "$FLATPAK_REPO"
+
+# Verify
+if flatpak remotes --system | grep -q flathub; then
+    echo "Flathub remote added"
+else
+    echo "Failed to add Flathub remote" >&2
+    exit 1
+fi
+
+# No app installs - only remote
+echo "Flatpak configured (remote only)"

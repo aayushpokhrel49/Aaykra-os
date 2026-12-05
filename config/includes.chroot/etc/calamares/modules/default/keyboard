@@ -1,0 +1,6 @@
+# Aaykra Calamares default keyboard config
+
+XKBLAYOUT=us
+XKBMODEL=pc105
+XKBVARIANT=
+XKBOPTIONS=

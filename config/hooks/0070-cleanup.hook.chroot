@@ -1,0 +1,33 @@
+#!/bin/bash
+# Aaykra hook 0070: Remove apt lists/caches, Papirus variants, temp files; keep licences
+
+set -e
+
+# Remove apt lists and caches
+rm -rf /var/lib/apt/lists/*
+rm -rf /var/cache/apt/archives/*
+rm -rf /var/cache/apt/*.bin
+
+# Remove Papirus icon theme variants (keep main)
+if [ -d "/usr/share/icons/Papirus" ]; then
+    find /usr/share/icons/Papirus -type d -name "*-folders" -exec rm -rf {} + 2>/dev/null || true
+    find /usr/share/icons/Papirus -type d -name "*-variants" -exec rm -rf {} + 2>/dev/null || true
+    # Keep only main theme directories
+    find /usr/share/icons/Papirus -mindepth 1 -maxdepth 1 -type d ! -name "16x16" ! -name "22x22" ! -name "24x24" ! -name "32x32" ! -name "48x48" ! -name "64x64" ! -name "128x128" ! -name "256x256" ! -name "512x512" ! -name "scalable" ! -name "index.theme" -exec rm -rf {} + 2>/dev/null || true
+fi
+
+# Remove temp files
+rm -rf /tmp/*
+rm -rf /var/tmp/*
+
+# Remove build caches
+rm -rf /root/.cache/*
+rm -rf /home/*/.cache/* 2>/dev/null || true
+
+# Keep licenses
+# /usr/share/doc/*/copyright files are kept by default
+
+# Clean journal
+journalctl --vacuum-size=32M 2>/dev/null || true
+
+echo "Cleanup complete"

@@ -1,0 +1,22 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DisableSponsoredTiles": true,
+    "DisableSetDesktopBackground": true,
+    "DisableDefaultBrowserPrompt": true,
+    "DisableBackgroundExperiments": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "ExtensionSettings": {},
+    "SearchEngines": {
+      "Default": "DuckDuckGo"
+    },
+    "Homepage": {
+      "URL": "about:blank",
+      "StartPage": "blank",
+      "Locked": true
+    }
+  }
+}

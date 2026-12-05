@@ -1,0 +1,17 @@
+# Aaykra Calamares default zramswap config
+# zstd, 50% RAM, priority 100
+
+# Algorithm
+ALGORITHM=zstd
+
+# Percent of RAM
+PERCENT=50
+
+# Priority
+PRIORITY=100
+
+# Memory limit
+MEM_LIMIT=0
+
+# Compression level
+COMPRESSION_LEVEL=3

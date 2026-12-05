@@ -1,0 +1,105 @@
+#!/bin/bash
+# Aaykra hook 0080: Fail the build if required files, modes, units, or defaults are absent
+
+set -e
+
+FAILED=0
+
+# Required files
+REQUIRED_FILES=(
+    "/etc/calamares/settings.conf"
+    "/etc/calamares/branding/aaykra/branding.desc"
+    "/usr/share/aaykra/branding.json"
+    "/usr/share/aaykra/defaults.json"
+    "/usr/share/aaykra/wallpapers.json"
+    "/usr/share/aaykra/apps.json"
+    "/usr/share/aaykra/drivers.json"
+    "/usr/share/aaykra/cheatsheet.json"
+    "/usr/share/aaykra/theme/tokens.json"
+    "/usr/share/aaykra/compositor/picom.conf"
+    "/usr/share/plymouth/themes/aaykra/aaykra.plymouth"
+    "/usr/share/grub/themes/aaykra/theme.txt"
+    "/usr/share/themes/Aaykra/index.theme"
+    "/usr/share/themes/Aaykra-dark/index.theme"
+    "/usr/share/aaykra/panel-layouts/bottom-center.xml"
+    "/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/aaykra.xml"
+    "/etc/lightdm/lightdm.conf.d/50-aaykra.conf"
+    "/etc/lightdm/slick-greeter.conf"
+    "/etc/plymouth/plymouthd.conf"
+    "/etc/profile.d/aaykra.sh"
+    "/etc/sysctl.d/99-aaykra.conf"
+)
+
+for f in "${REQUIRED_FILES[@]}"; do
+    if [ ! -f "$f" ]; then
+        echo "MISSING: $f" >&2
+        FAILED=1
+    fi
+done
+
+# Required executables
+REQUIRED_EXEC=(
+    "/usr/local/bin/aaykra-welcome"
+    "/usr/local/bin/aaykra-quick-settings"
+    "/usr/local/bin/aaykra-driver-helper"
+    "/usr/local/bin/aaykra-session-init"
+    "/usr/local/bin/aaykra-panel-layout"
+    "/usr/local/bin/aaykra-theme"
+    "/usr/local/bin/aaykra-live-session"
+    "/usr/local/bin/aaykra-install"
+    "/usr/local/libexec/aaykra-postinstall"
+)
+
+for f in "${REQUIRED_EXEC[@]}"; do
+    if [ ! -x "$f" ]; then
+        echo "MISSING OR NOT EXECUTABLE: $f" >&2
+        FAILED=1
+    fi
+done
+
+# Required services enabled
+REQUIRED_SERVICES=(
+    NetworkManager
+    bluetooth
+    lightdm
+    zramswap
+    fstrim.timer
+    unattended-upgrades
+)
+
+for svc in "${REQUIRED_SERVICES[@]}"; do
+    if ! systemctl is-enabled "$svc" >/dev/null 2>&1; then
+        echo "SERVICE NOT ENABLED: $svc" >&2
+        FAILED=1
+    fi
+done
+
+# Required services masked
+REQUIRED_MASKED=(
+    cups-browsed.service
+    NetworkManager-wait-online.service
+)
+
+for svc in "${REQUIRED_MASKED[@]}"; do
+    if ! systemctl is-masked "$svc" >/dev/null 2>&1; then
+        echo "SERVICE NOT MASKED: $svc" >&2
+        FAILED=1
+    fi
+done
+
+# Check defaults.json vs aaykra.xml alignment
+if [ -f "/usr/share/aaykra/defaults.json" ] && [ -f "/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/aaykra.xml" ]; then
+    MODE_JSON=$(jq -r '.mode' /usr/share/aaykra/defaults.json 2>/dev/null || echo "")
+    MODE_XML=$(grep -o 'aaykra/mode" type="string" value="[^"]*"' /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/aaykra.xml | sed 's/.*value="\([^"]*\)".*/\1/' 2>/dev/null || echo "")
+    if [ "$MODE_JSON" != "$MODE_XML" ]; then
+        echo "DRIFT: defaults.json mode=$MODE_JSON vs aaykra.xml mode=$MODE_XML" >&2
+        FAILED=1
+    fi
+fi
+
+if [ $FAILED -eq 1 ]; then
+    echo "Verification failed" >&2
+    exit 1
+fi
+
+echo "Verification passed"

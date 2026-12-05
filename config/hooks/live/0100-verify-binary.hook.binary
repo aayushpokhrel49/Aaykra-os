@@ -1,0 +1,62 @@
+#!/bin/bash
+# Aaykra hook 0100: Verify ISO tree, boot menus, GRUB theme, and no installer desktop leak
+
+set -e
+
+BINARY_DIR="/target"
+FAILED=0
+
+# Check ISO tree structure
+REQUIRED_BINARY=(
+    "$BINARY_DIR/boot/grub/grub.cfg"
+    "$BINARY_DIR/boot/grub/themes/aaykra/theme.txt"
+    "$BINARY_DIR/boot/grub/themes/aaykra/background.png"
+    "$BINARY_DIR/boot/grub/themes/aaykra/logo.png"
+    "$BINARY_DIR/EFI/boot/grubx64.efi"
+    "$BINARY_DIR/EFI/boot/bootaa64.efi"
+    "$BINARY_DIR/live/filesystem.squashfs"
+)
+
+for f in "${REQUIRED_BINARY[@]}"; do
+    if [ ! -f "$f" ]; then
+        echo "BINARY MISSING: $f" >&2
+        FAILED=1
+    fi
+done
+
+# Check GRUB theme is valid
+if [ -f "$BINARY_DIR/boot/grub/themes/aaykra/theme.txt" ]; then
+    if ! grep -q "Aaykra" "$BINARY_DIR/boot/grub/themes/aaykra/theme.txt"; then
+        echo "GRUB theme missing Aaykra branding" >&2
+        FAILED=1
+    fi
+fi
+
+# Check no installer desktop in binary
+if [ -f "$BINARY_DIR/usr/share/applications/aaykra-install.desktop" ]; then
+    echo "INSTALLER DESKTOP LEAKED TO BINARY" >&2
+    FAILED=1
+fi
+
+# Check live boot config
+if [ -f "$BINARY_DIR/boot/grub/grub.cfg" ]; then
+    if ! grep -q "boot=live" "$BINARY_DIR/boot/grub/grub.cfg"; then
+        echo "LIVE BOOT PARAM MISSING" >&2
+        FAILED=1
+    fi
+fi
+
+# Check squashfs is compressed with zstd
+if [ -f "$BINARY_DIR/live/filesystem.squashfs" ]; then
+    if ! unsquashfs -s "$BINARY_DIR/live/filesystem.squashfs" 2>/dev/null | grep -q "zstd"; then
+        echo "SQUASHFS NOT ZSTD COMPRESSED" >&2
+        FAILED=1
+    fi
+fi
+
+if [ $FAILED -eq 1 ]; then
+    echo "Binary verification failed" >&2
+    exit 1
+fi
+
+echo "Binary verification passed"

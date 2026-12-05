@@ -1,0 +1,57 @@
+#!/bin/bash
+# Aaykra hook 0030: Enable/mask units; enable zram, fstrim, security updates
+
+set -e
+
+# Services to enable
+ENABLE=(
+    NetworkManager
+    bluetooth
+    accounts-daemon
+    lightdm
+    zramswap
+    fstrim.timer
+    unattended-upgrades
+    upower
+    polkit
+    dbus
+    systemd-timesyncd
+    avahi-daemon
+    cups
+    ModemManager
+)
+
+# Services to disable
+DISABLE=(
+    cups-browsed
+    NetworkManager-wait-online
+    e2scrub_all.timer
+    e2scrub_reap.service
+    ssh
+    snmpd
+    avahi-daemon.socket
+    bluetooth-helper@.service
+)
+
+# Services to mask
+MASK=(
+    cups-browsed.service
+    NetworkManager-wait-online.service
+    e2scrub_all.timer
+    ssh.service
+    snmpd.service
+)
+
+for svc in "${ENABLE[@]}"; do
+    systemctl enable "$svc" 2>/dev/null || true
+done
+
+for svc in "${DISABLE[@]}"; do
+    systemctl disable "$svc" 2>/dev/null || true
+done
+
+for svc in "${MASK[@]}"; do
+    systemctl mask "$svc" 2>/dev/null || true
+done
+
+echo "Services configured"

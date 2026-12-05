@@ -1,0 +1,25 @@
+#!/bin/bash
+# Aaykra hook 0060: Install Plymouth theme and rebuild initramfs deterministically
+
+set -e
+
+# Ensure Plymouth theme is installed
+PLYMOUTH_THEME_DIR="/usr/share/plymouth/themes/aaykra"
+if [ ! -d "$PLYMOUTH_THEME_DIR" ]; then
+    echo "Plymouth theme not found: $PLYMOUTH_THEME_DIR" >&2
+    exit 1
+fi
+
+# Set Plymouth theme
+plymouth-set-default-theme -R aaykra
+
+# Rebuild initramfs with zstd compression
+update-initramfs -u -k all
+
+# Verify theme is set
+CURRENT=$(plymouth-set-default-theme)
+if [ "$CURRENT" = "aaykra" ]; then
+    echo "Plymouth theme set to aaykra"
+else
+    echo "Warning: Plymouth theme may not be set correctly" >&2
+fi

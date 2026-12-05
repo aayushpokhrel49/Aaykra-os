@@ -1,0 +1,26 @@
+#!/bin/bash
+# Aaykra hook 0020: Seed skel panel XML from bottom-center layout; fix ownership/modes
+
+set -e
+
+SKEL_DIR="/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml"
+LAYOUT_DIR="/usr/share/aaykra/panel-layouts"
+DEFAULT_LAYOUT="bottom-center.xml"
+
+# Ensure skel dir exists
+mkdir -p "$SKEL_DIR"
+
+# Copy default panel layout
+if [ -f "$LAYOUT_DIR/$DEFAULT_LAYOUT" ]; then
+    cp "$LAYOUT_DIR/$DEFAULT_LAYOUT" "$SKEL_DIR/xfce4-panel.xml"
+    echo "Seeded panel layout: $DEFAULT_LAYOUT"
+else
+    echo "Default layout not found: $LAYOUT_DIR/$DEFAULT_LAYOUT" >&2
+    exit 1
+fi
+
+# Fix ownership and modes
+chown -R root:root "$SKEL_DIR"
+find "$SKEL_DIR" -type f -exec chmod 644 {} \;
+
+echo "Desktop defaults seeded"

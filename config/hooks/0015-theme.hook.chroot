@@ -1,0 +1,97 @@
+#!/bin/bash
+# Aaykra hook 0015: Build Aaykra/Aaykra-dark GTK themes from Adwaita + overlay
+
+set -e
+
+THEME_DIR="/usr/share/themes"
+ADWAITA_SRC="/usr/share/themes/Adwaita"
+AAYKRA_OVERLAY="/usr/share/aaykra/theme"
+
+if [ ! -d "$ADWAITA_SRC" ]; then
+    echo "Adwaita theme not found at $ADWAITA_SRC" >&2
+    exit 1
+fi
+
+# Create light theme
+LIGHT_DIR="$THEME_DIR/Aaykra"
+mkdir -p "$LIGHT_DIR"/{gtk-3.0,gtk-4.0,xfwm4}
+
+# Copy Adwaita scaffold
+cp -r "$ADWAITA_SRC"/* "$LIGHT_DIR/"
+
+# Apply Aaykra overlay
+if [ -f "$AAYKRA_OVERLAY/gtk-3.0/aaykra.css" ]; then
+    echo "@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/gtk.css\");" > "$LIGHT_DIR/gtk-3.0/gtk.css"
+    echo "@import url(\"$AAYKRA_OVERLAY/gtk-3.0/aaykra.css\");" >> "$LIGHT_DIR/gtk-3.0/gtk.css"
+fi
+
+if [ -f "$AAYKRA_OVERLAY/gtk-4.0/aaykra.css" ]; then
+    echo "@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/gtk.css\");" > "$LIGHT_DIR/gtk-4.0/gtk.css"
+    echo "@import url(\"$AAYKRA_OVERLAY/gtk-4.0/aaykra.css\");" >> "$LIGHT_DIR/gtk-4.0/gtk.css"
+fi
+
+# Copy xfwm4 assets
+if [ -d "$AAYKRA_OVERLAY/xfwm4" ]; then
+    cp -r "$AAYKRA_OVERLAY/xfwm4"/* "$LIGHT_DIR/xfwm4/"
+fi
+
+# Create dark theme
+DARK_DIR="$THEME_DIR/Aaykra-dark"
+mkdir -p "$DARK_DIR"/{gtk-3.0,gtk-4.0,xfwm4}
+
+# Copy Adwaita dark scaffold
+if [ -d "$THEME_DIR/Adwaita-dark" ]; then
+    cp -r "$THEME_DIR/Adwaita-dark"/* "$DARK_DIR/"
+else
+    # Fallback: copy light and adjust
+    cp -r "$LIGHT_DIR"/* "$DARK_DIR/"
+fi
+
+# Apply Aaykra dark overlay
+if [ -f "$AAYKRA_OVERLAY/gtk-3.0/aaykra.css" ]; then
+    echo "@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/gtk-dark.css\");" > "$DARK_DIR/gtk-3.0/gtk.css"
+    echo "@import url(\"$AAYKRA_OVERLAY/gtk-3.0/aaykra.css\");" >> "$DARK_DIR/gtk-3.0/gtk.css"
+fi
+
+if [ -f "$AAYKRA_OVERLAY/gtk-4.0/aaykra.css" ]; then
+    echo "@import url(\"resource:///org/gtk/libgtk/theme/Adwaita/gtk-dark.css\");" > "$DARK_DIR/gtk-4.0/gtk.css"
+    echo "@import url(\"$AAYKRA_OVERLAY/gtk-4.0/aaykra.css\");" >> "$DARK_DIR/gtk-4.0/gtk.css"
+fi
+
+# Copy dark xfwm4 assets
+if [ -d "$AAYKRA_OVERLAY/xfwm4" ]; then
+    cp -r "$AAYKRA_OVERLAY/xfwm4"/* "$DARK_DIR/xfwm4/"
+fi
+
+# Generate index.theme files
+cat > "$LIGHT_DIR/index.theme" <<'EOF'
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Aaykra
+Comment=Aaykra light theme - Adwaita with Aaykra accent overlay
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Aaykra
+MetacityTheme=Aaykra
+IconTheme=Papirus
+CursorTheme=DMZ-White
+ButtonLayout=close,minimize,maximize:
+EOF
+
+cat > "$DARK_DIR/index.theme" <<'EOF'
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Aaykra-dark
+Comment=Aaykra dark theme - Adwaita dark with Aaykra accent overlay
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Aaykra-dark
+MetacityTheme=Aaykra-dark
+IconTheme=Papirus
+CursorTheme=DMZ-White
+ButtonLayout=close,minimize,maximize:
+EOF
+
+echo "Aaykra themes generated"
